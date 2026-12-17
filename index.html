@@ -12,8 +12,11 @@
     .teks-berjalan span { color: #fde047; margin-left: 15px; }
     @keyframes jalan { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    .wadah-utama { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 25px; }
+    .wadah-utama { display: flex; gap: 20px; stretch: flex-start; margin-bottom: 25px; }
+    
+    /* Kolom Kiri (Menu + Info) */
     .kotak-menu { background: #fff; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 8px; width: 240px; flex-shrink: 0; }
+    
     .tombol-menu { text-align: left; padding: 12px 16px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e3a8a; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box; }
     .tombol-menu:hover { background: #e2e8f0; }
     .tombol-menu.aktif { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
@@ -26,14 +29,21 @@
     .tombol-sub:hover { background: #eff6ff; color: #1e3a8a; }
     .tombol-sub.aktif { background: #dbeafe; color: #1e3a8a; font-weight: bold; }
 
+    /* Styling Kotak Informasi di Bawah APPENDIX */
+    .info-sidebar { margin-top: 12px; padding: 14px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; color: #1e293b; line-height: 1.5; }
+    .info-sidebar h4 { margin: 0 0 8px 0; font-size: 14px; color: #1e3a8a; border-bottom: 2px solid #1e3a8a; padding-bottom: 4px; }
+    .info-sidebar p { margin: 6px 0; }
+    .info-sidebar hr { border: 0; border-top: 1px dashed #cbd5e1; margin: 10px 0; }
+    .info-sidebar .catatan { font-size: 11px; color: #64748b; font-style: italic; margin-top: 8px; }
+
+    /* Kolom Kanan (Layar PDF) */
     .kotak-tampilan { flex-grow: 1; background: #fff; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     iframe { width: 100%; height: 650px; border: none; border-radius: 6px; }
 
-    .kotak-info { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-    .judul-info { margin-top: 0; color: #1e3a8a; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
-    .item-kontak { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 14px; color: #334155; }
-    .item-kontak:last-child { border-bottom: none; }
-    @media (max-width: 768px) { .wadah-utama { flex-direction: column; } .kotak-menu { width: 100%; box-sizing: border-box; } }
+    @media (max-width: 768px) { 
+      .wadah-utama { flex-direction: column; } 
+      .kotak-menu { width: 100%; box-sizing: border-box; } 
+    }
   </style>
 </head>
 <body>
@@ -43,6 +53,7 @@
   </div>
 
   <div class="wadah-utama">
+    <!-- KOLOM KIRI (MENU + INFORMASI) -->
     <div class="kotak-menu">
       <button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">DATA KK</button>
 
@@ -52,7 +63,7 @@
         </button>
         <div id="sub-rw" class="submenu-bulan buka">
           <button class="tombol-sub" onclick="bukaFile('RW_November.pdf', this)">• November</button>
-          <button class="tombol-sub" onclick="bukaFile('RW_Desember.pdf', this)">• Desember</button>
+          <button class="tombol-sub aktif" onclick="bukaFile('RW_Desember.pdf', this)">• Desember</button>
           <button class="tombol-sub" onclick="bukaFile('RW_Januari.pdf', this)">• Januari (Tri Wulan 1)</button>
           <button class="tombol-sub" onclick="bukaFile('RW_Februari.pdf', this)">• Februari</button>
           <button class="tombol-sub" onclick="bukaFile('RW_Maret.pdf', this)">• Maret</button>
@@ -86,52 +97,30 @@
         </div>
       </div>
 
-      <button class="tombol-menu" onclick="bukaFile('Lebaran2027.pdf', this)">Rencana Lebaran 2027</button>
-      <button class="tombol-menu" onclick="bukaFile('NOTULEN.pdf', this)">REPORT NOTULEN</button>
-	  <button class="tombol-menu" onclick="bukaFile('FOR Rapat 17-an.ppt', this)">APPENDIX</button>
+      <button class="tombol-menu" onclick="bukaFile('Rencana_Lebaran_2027.pdf', this)">Rencana Lebaran 2027</button>
+      <button class="tombol-menu" onclick="bukaFile('Report_Notulen.pdf', this)">REPORT NOTULEN</button>
+	  <button class="tombol-menu" onclick="bukaFile('Data_Nitip P3TM.pdf', this)">P3TM</button>
+	  <Button class="tombol-menu" onclick="bukaFile('Acuan Dasar Lebaran.pdf', this)">Acuan RAB Lebaran</button>
+      <button class="tombol-menu" onclick="bukaFile('Appendix.pdf', this)">APPENDIX</button>
+
+      <!-- KOTAK INFORMASI DI BAWAH APPENDIX -->
+      <div class="info-sidebar">
+        <h4>Informasi & Layanan</h4>
+        <p><strong>Sekretariat RW 015</strong><br>Griya Setu Permai 2</p>
+        <hr>
+        <p>📞 <strong>Ketua RW:</strong><br>Agus Triadi</p>
+        <p>📞 <strong>Ketua K3:</strong><br>Sujatmiko</p>
+		<p>📞 <strong>Bendahara:</strong><br>Wantoro</p>
+        <p class="catatan">*Data diperbarui setiap awal bulan.</p>
+      </div>
     </div>
 
+    <!-- KOLOM KANAN (TAMPILAN PDF) -->
     <div class="kotak-tampilan">
       <iframe id="layar-pdf" src="RW_Desember.pdf"></iframe>
     </div>
   </div>
 
-  <div class="kotak-info">
-    <h3 class="judul-info">📞 Saran Dan Pesan Hubungi Kami</h3>
-    <div class="item-kontak"><span>Ketua RW 015</span><strong>Agus Triadi</strong></div>
-	<div class="item-kontak"><span>Ketua K3 015</span><strong>Sujatmiko</strong></div>
-	<div class="item-kontak"><span>Desainer Report</span><strong>Wantoro</strong></div>
-  </div>
-
-  <script>
-    function tutupSemua() {
-      document.querySelectorAll('.submenu-bulan').forEach(el => el.classList.remove('buka'));
-      document.querySelectorAll('.panah').forEach(el => el.classList.remove('putar'));
-    }
-
-    function toggleMenu(idSub, fileDefault, btn) {
-      const sub = document.getElementById(idSub);
-      const buka = sub.classList.contains('buka');
-      tutupSemua();
-      if (!buka) {
-        sub.classList.add('buka');
-        btn.querySelector('.panah').classList.add('putar');
-        bukaFile(fileDefault, btn);
-      }
-    }
-
-    function bukaFile(file, btn) {
-      document.getElementById('layar-pdf').src = file;
-      if (btn.classList.contains('tombol-menu')) {
-        tutupSemua();
-        document.querySelectorAll('.tombol-menu, .tombol-sub').forEach(b => b.classList.remove('aktif'));
-        btn.classList.add('aktif');
-      } else {
-        document.querySelectorAll('.tombol-sub').forEach(b => b.classList.remove('aktif'));
-        btn.classList.add('aktif');
-      }
-    }
-  </script>
   <script>
     function tutupSemua() {
       document.querySelectorAll('.submenu-bulan').forEach(el => el.classList.remove('buka'));
@@ -142,20 +131,16 @@
       const sub = document.getElementById(idSub);
       const sedangBuka = sub.classList.contains('buka');
       
-      // 1. Tutup semua dropdown dulu
       tutupSemua();
 
-      // 2. Jika tadi posisinya tertutup, buka sekarang
       if (!sedangBuka) {
         sub.classList.add('buka');
         btn.querySelector('.panah').classList.add('putar');
         
-        // Ganti tampilan PDF & beri warna aktif pada tombol induk
         document.getElementById('layar-pdf').src = fileDefault;
         document.querySelectorAll('.tombol-menu, .tombol-sub').forEach(b => b.classList.remove('aktif'));
         btn.classList.add('aktif');
         
-        // Aktifkan juga sub-menu Desember di dalamnya
         const subDesember = sub.querySelectorAll('.tombol-sub')[1];
         if (subDesember) subDesember.classList.add('aktif');
       }
@@ -165,17 +150,14 @@
       document.getElementById('layar-pdf').src = file;
 
       if (btn.classList.contains('tombol-menu')) {
-        // Jika tombol menu biasa diklik (DATA KK / Lebaran / APPENDIX), tutup semua dropdown
         tutupSemua();
         document.querySelectorAll('.tombol-menu, .tombol-sub').forEach(b => b.classList.remove('aktif'));
         btn.classList.add('aktif');
       } else {
-        // Jika anakan bulan diklik, biarkan dropdown tetap terbuka dan pindahkan warna aktif bulan
         document.querySelectorAll('.tombol-sub').forEach(b => b.classList.remove('aktif'));
         btn.classList.add('aktif');
       }
     }
-	
   </script>
 </body>
 </html>
