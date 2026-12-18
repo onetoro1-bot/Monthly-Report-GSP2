@@ -160,11 +160,10 @@
     <div class="wadah-utama">
       <!-- KOLOM KIRI (MENU + INFORMASI) -->
       <div class="kotak-menu">
+	  <button class="tombol-menu aktif" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global</button>
         <button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">DATA KK</button>
-        <button class="tombol-menu" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global</button>
-
-        <div>
-          <button class="tombol-menu aktif" onclick="toggleMenu('sub-rw', 'RW_Desember.pdf', this)">
+      <div>
+          <button class="tombol-menu" onclick="toggleMenu('sub-rw', 'RW_Desember.pdf', this)">
             <span>Monthly Report Uang RW</span><span class="panah putar">▼</span>
           </button>
           <div id="sub-rw" class="submenu-bulan buka">
@@ -218,6 +217,7 @@
           <hr>
           <p>📞 <strong>Ketua RW:</strong><br>Agus Triadi [RT06]</p>
           <p>📞 <strong>Ketua K3:</strong><br>Sujatmiko [RT02]</p>
+		  <p>📞 <strong>P3TM:</strong><br>Rebianto[RT09],Syaiful[RT10]</p>
           <p>📞 <strong>Bendahara:</strong><br>Wantoro [RT10]</p>
           <p class="catatan">*Data diperbarui setiap awal bulan.</p>
         </div>
@@ -260,7 +260,7 @@
       document.getElementById("konten-utama").style.display = "block";
       const iframe = document.getElementById("layar-pdf");
       if (!iframe.getAttribute("src")) {
-        iframe.src = "RW_Desember.pdf";
+        iframe.src = "TrendGlobal.pdf";
       }
     }
 
