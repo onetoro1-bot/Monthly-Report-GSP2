@@ -192,7 +192,7 @@
 	  <button class="tombol-menu" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global</button>
         <button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">DATA KK</button>
       <div>
-          <button class="tombol-menu" onclick="toggleMenu('sub-rw', 'RW_Tri Wulan 1.pdf.pdf', this)">
+          <button class="tombol-menu aktif" onclick="toggleMenu('sub-rw', 'RW_Tri Wulan 1.pdf.pdf', this)">
             <span>Monthly Report Uang RW</span><span class="panah putar">▼</span>
           </button>
           <div id="sub-rw" class="submenu-bulan buka">
@@ -222,13 +222,14 @@
       
 		<div>
   <button class="tombol-menu" onclick="toggleMenu('sub-lampiran', 'Lampiran Kas RW.pdf', this)">
-    <span>Buku Besar</span><span class="panah">▼</span>
+    <span>Buku Besar [Catatan Bulanan]</span><span class="panah">▼</span>
   </button>
   <div id="sub-lampiran" class="submenu-bulan">
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas RW.pdf', this)">• Uang Kas RW</button>
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Rukem.pdf', this)">• Uang Rukem</button>
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas K3.pdf', this)">• Uang Kas K3</button>
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Keamanan.pdf', this)">• Uang Keamanan</button>
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas RW.pdf', this)">• Uang Kas RW [1.000/KK]</button>
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Rukem.pdf', this)">• Uang Rukem [2.000/KK]</button>
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas K3.pdf', this)">• Uang Kas K3 [2.000/KK]</button>
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Keamanan.pdf', this)">• Uang Keamanan [15.000/KK]</button>
+	<button class="tombol-sub" onclick="bukaFile('Lampiran Kebersihan.pdf', this)">• Uang Kebersihan [15.000/KK]</button>
   </div>
 </div>
 		
