@@ -219,7 +219,19 @@
         <button class="tombol-menu" onclick="bukaFile('Report_Notulen.pdf', this)">Report Notulen</button>
         <button class="tombol-menu" onclick="bukaFile('Data_Nitip P3TM.pdf', this)">P3TM</button>
         <button class="tombol-menu" onclick="bukaFile('Acuan Dasar Lebaran.pdf', this)">Acuan RAB Lebaran</button>
-        <button class="tombol-menu" onclick="bukaFile('Appendix.pdf', this)">Appendix</button>
+      
+		<div>
+  <button class="tombol-menu" onclick="toggleMenu('sub-lampiran', 'Lampiran Kas RW.pdf', this)">
+    <span>Buku Besar</span><span class="panah">▼</span>
+  </button>
+  <div id="sub-lampiran" class="submenu-bulan">
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas RW.pdf', this)">• Uang Kas RW</button>
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Rukem.pdf', this)">• Uang Rukem</button>
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas K3.pdf', this)">• Uang Kas K3</button>
+    <button class="tombol-sub" onclick="bukaFile('Lampiran Keamanan.pdf', this)">• Uang Keamanan</button>
+  </div>
+</div>
+		
 
         <!-- KOTAK INFORMASI DI BAWAH APPENDIX -->
         <div class="info-sidebar">
