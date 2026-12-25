@@ -47,11 +47,21 @@
     #konten-utama { display: none; }
 
     /* --- STYLING DASHBOARD UTAMA --- */
-    .header-judul { background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 50%, #06b6d4 100%); color: #ffffff; padding: 20px 0; border-radius: 12px; border: 2px solid #93c5fd; box-shadow: 0 6px 15px rgba(0,0,0,0.2); margin-bottom: 20px; overflow: hidden; white-space: nowrap; }
+    .header-judul { background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 50%, #06b6d4 100%); color: #ffffff; padding: 20px 0; border-radius: 12px; border: 2px solid #93c5fd; box-shadow: 0 6px 15px rgba(0,0,0,0.2); margin-bottom: 12px; overflow: hidden; white-space: nowrap; }
     .teks-berjalan { display: inline-block; padding-left: 100%; animation: jalan 18s linear infinite; font-size: 26px; font-weight: bold; color: #ffffff; }
     .header-judul:hover .teks-berjalan { animation-play-state: paused; }
     .teks-berjalan span { color: #fde047; margin-left: 15px; }
     @keyframes jalan { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    .kotak-jam {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
 
     .wadah-utama { 
       display: flex; 
@@ -98,11 +108,11 @@
     .panah.putar { transform: rotate(180deg); }
     .submenu-bulan { display: none; flex-direction: column; gap: 4px; padding-left: 14px; margin: 6px 0; border-left: 2px solid #93c5fd; }
     .submenu-bulan.buka { display: flex; }
-    .tombol-sub { text-align: left; padding: 8px 12px; border: none; background: transparent; color: #475569; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .tombol-sub { text-align: left; padding: 8px 12px; border: none; background: transparent; color: #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
     .tombol-sub:hover { background: #eff6ff; color: #1e3a8a; }
     .tombol-sub.aktif { background: #dbeafe; color: #1e3a8a; font-weight: bold; }
 
-    /* Styling Kotak Informasi di Bawah APPENDIX (SUDAH DIRATAKAN) */
+    /* Styling Kotak Informasi di Bawah APPENDIX */
     .info-sidebar { 
       width: 100%;
       box-sizing: border-box;
@@ -128,9 +138,38 @@
     }
     .tombol-keluar:hover { background: #fecaca; }
 
-    /* Kolom Kanan (Layar PDF) */
-    .kotak-tampilan { flex-grow: 1; background: #fff; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-    iframe { width: 100%; height: 650px; border: none; border-radius: 6px; }
+    /* Kolom Kanan (Info Atas + Layar PDF) */
+    .kotak-tampilan {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .info-atas-pdf {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #e8f1fb;
+      border: 1px solid #bfd4ec;
+      border-radius: 8px;
+      color: #163a5f;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .catatan-pdf {
+      font-size: 12px;
+      font-weight: normal;
+      color: #355678;
+    }
+    iframe { width: 100%; flex-grow: 1; min-height: 650px; border: none; border-radius: 6px; }
 
     @media (max-width: 768px) { 
       .wadah-utama { flex-direction: column; } 
@@ -156,8 +195,87 @@
     <div class="header-judul">
       <div class="teks-berjalan">DIGITALISASI LAPORAN KEUANGAN WARGA GSP2 <span>• RW 015 DESA CILEDUG •</span></div>
     </div>
-<!-- Tempat jam ditampilkan -->
-       <div id="jam-digital" class="kotak-jam">--:--:-- WIB</div>
+
+    <!-- Tempat jam ditampilkan -->
+    <div class="kotak-jam">
+      <span id="jam-digital">--:--:-- WIB</span>
+      <span> ============================================= [BENDAHARA 1] LAPORAN KHUSUS KEUANGAN PEMASUKAN DARI WARGA RW 015 ====================================================</span>
+    </div>
+
+    <div class="wadah-utama">
+      <!-- KOLOM KIRI (MENU + INFORMASI) -->
+      <div class="kotak-menu">
+        <button class="tombol-menu" onclick="bukaFile('qr-code-transparansi-rw015-gsp2.pdf', this)">QR link</button>
+        <button id="btn-trend-global" class="tombol-menu aktif" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global</button>
+        <button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">DATA KK</button>
+
+        <div>
+          <button class="tombol-menu" onclick="toggleMenu('sub-rw', 'RW_Tri Wulan 1.pdf', this)">
+            <span>Monthly Report Uang RW</span><span class="panah putar">▼</span>
+          </button>
+          <div id="sub-rw" class="submenu-bulan buka">
+            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
+            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 2.pdf', this)">• Feb~Apr (Tri Wulan 2)</button>
+            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>
+            <button class="tombol-sub" onclick="bukaFile('RW_Triwulan 4.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
+          </div>
+        </div>
+
+        <div>
+          <button class="tombol-menu" onclick="toggleMenu('sub-k3', 'K3_Tri Wulan 1.pdf', this)">
+            <span>Monthly Report Uang K3</span><span class="panah">▼</span>
+          </button>
+          <div id="sub-k3" class="submenu-bulan">
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 2.pdf', this)">• Feb~Apr (Tri Wulan 2)</button>
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 4.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
+          </div>
+        </div>
+
+        <button class="tombol-menu" onclick="bukaFile('Rencana_Lebaran_2027.pdf', this)">Rencana Lebaran 2027</button>
+        <button class="tombol-menu" onclick="bukaFile('Report_Notulen.pdf', this)">Report Notulen</button>
+        <button class="tombol-menu" onclick="bukaFile('Data_Nitip P3TM.pdf', this)">P3TM</button>
+        <button class="tombol-menu" onclick="bukaFile('Acuan Dasar Lebaran.pdf', this)">Acuan RAB Lebaran</button>
+
+        <div>
+          <button class="tombol-menu" onclick="toggleMenu('sub-lampiran', 'Lampiran Kas RW.pdf', this)">
+            <span>Buku Besar [Catatan Bulanan]</span><span class="panah">▼</span>
+          </button>
+          <div id="sub-lampiran" class="submenu-bulan">
+            <button class="tombol-sub" onclick="bukaFile('Lampiran Kas RW.pdf', this)">• Uang Kas RW [1.000/KK]</button>
+            <button class="tombol-sub" onclick="bukaFile('Lampiran Rukem.pdf', this)">• Uang Rukem [2.000/KK]</button>
+            <button class="tombol-sub" onclick="bukaFile('Lampiran Kas K3.pdf', this)">• Uang Kas K3 [2.000/KK]</button>
+            <button class="tombol-sub" onclick="bukaFile('Lampiran Keamanan.pdf', this)">• Uang Keamanan [15.000/KK]</button>
+            <button class="tombol-sub" onclick="bukaFile('Lampiran Kebersihan.pdf', this)">• Uang Kebersihan [15.000/KK]</button>
+          </div>
+        </div>
+
+        <!-- KOTAK INFORMASI DI BAWAH APPENDIX -->
+        <div class="info-sidebar">
+          <h4>Informasi & Layanan</h4>
+          <p><strong>Sekretariat RW 015</strong><br>Griya Setu Permai 2 Ds. Ciledug Kec. Setu</p>
+          <p><strong>Bekasi 17320</strong></p>
+          <p>copyright2026.one.toro1@gmail.com</p>
+          <hr>
+          <p>📞 <strong>Ketua RW:</strong><br>Agus Triadi [RT06]</p>
+          <p>📞 <strong>Ketua K3:</strong><br>Sujatmiko [RT02]</p>
+          <p>📞 <strong>P3TM:</strong><br>Rebianto[RT09],Syaiful[RT10]</p>
+          <p>📞 <strong>Bendahara:</strong><br>Wantoro [RT10]</p>
+          <p class="catatan">*Data diperbarui setiap awal bulan.</p>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN (INFO ATAS + TAMPILAN PDF) -->
+      <div class="kotak-tampilan">
+        <div class="info-atas-pdf">
+          <span id="judul-pdf">Laporan Aktif: Trend Global</span>
+          <span class="catatan-pdf">Gunakan tombol + / - atau gulir ke bawah untuk melihat halaman berikutnya</span>
+        </div>
+        <iframe id="layar-pdf"></iframe>
+      </div>
+    </div>
+  </div>
 
   <script>
     function perbaruiJam() {
@@ -184,79 +302,7 @@
 
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
-  </script>
-    <div class="wadah-utama">
-      <!-- KOLOM KIRI (MENU + INFORMASI) -->
-      <div class="kotak-menu">
-	  <Button class="tombol-menu aktif" onclick="bukaFile('qr-code-transparansi-rw015-gsp2.pdf', this)">QR link</button>
-	  <button class="tombol-menu" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global</button>
-        <button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">DATA KK</button>
-      <div>
-          <button class="tombol-menu aktif" onclick="toggleMenu('sub-rw', 'RW_Tri Wulan 1.pdf.pdf', this)">
-            <span>Monthly Report Uang RW</span><span class="panah putar">▼</span>
-          </button>
-          <div id="sub-rw" class="submenu-bulan buka">
-            <Button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
-            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 2.pdf', this)">• Feb~Apr (Tri Wulan 2)</button>
-            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>
-            <button class="tombol-sub" onclick="bukaFile('RW_Triwulan 4.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
-          </div>
-        </div>
 
-        <div>
-          <button class="tombol-menu" onclick="toggleMenu('sub-k3', 'K3_Tri Wulan 1.pdf', this)">
-            <span>Monthly Report Uang K3</span><span class="panah">▼</span>
-          </button>
-          <div id="sub-k3" class="submenu-bulan">
-            <Button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
-            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 2.pdf', this)">• Feb~Apr (Tri Wulan 2)</button>
-            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>
-            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 4.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
-          </div>
-        </div>
-
-        <button class="tombol-menu" onclick="bukaFile('Rencana_Lebaran_2027.pdf', this)">Rencana Lebaran 2027</button>
-        <button class="tombol-menu" onclick="bukaFile('Report_Notulen.pdf', this)">Report Notulen</button>
-        <button class="tombol-menu" onclick="bukaFile('Data_Nitip P3TM.pdf', this)">P3TM</button>
-        <button class="tombol-menu" onclick="bukaFile('Acuan Dasar Lebaran.pdf', this)">Acuan RAB Lebaran</button>
-      
-		<div>
-  <button class="tombol-menu" onclick="toggleMenu('sub-lampiran', 'Lampiran Kas RW.pdf', this)">
-    <span>Buku Besar [Catatan Bulanan]</span><span class="panah">▼</span>
-  </button>
-  <div id="sub-lampiran" class="submenu-bulan">
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas RW.pdf', this)">• Uang Kas RW [1.000/KK]</button>
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Rukem.pdf', this)">• Uang Rukem [2.000/KK]</button>
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Kas K3.pdf', this)">• Uang Kas K3 [2.000/KK]</button>
-    <button class="tombol-sub" onclick="bukaFile('Lampiran Keamanan.pdf', this)">• Uang Keamanan [15.000/KK]</button>
-	<button class="tombol-sub" onclick="bukaFile('Lampiran Kebersihan.pdf', this)">• Uang Kebersihan [15.000/KK]</button>
-  </div>
-</div>
-		
-
-        <!-- KOTAK INFORMASI DI BAWAH APPENDIX -->
-        <div class="info-sidebar">
-          <h4>Informasi & Layanan</h4>
-          <p><strong>Sekretariat RW 015</strong><br>Griya Setu Permai 2 Ds. Ciledug Kec. Setu</p>
-          <p><strong>Bekasi 17320</strong></p>
-          <p>copyright2026.one.toro1@gmail.com</p>
-          <hr>
-          <p>📞 <strong>Ketua RW:</strong><br>Agus Triadi [RT06]</p>
-          <p>📞 <strong>Ketua K3:</strong><br>Sujatmiko [RT02]</p>
-		  <p>📞 <strong>P3TM:</strong><br>Rebianto[RT09],Syaiful[RT10]</p>
-          <p>📞 <strong>Bendahara:</strong><br>Wantoro [RT10]</p>
-          <p class="catatan">*Data diperbarui setiap awal bulan.</p>
-        </div>
-      </div>
-
-      <!-- KOLOM KANAN (TAMPILAN PDF) -->
-      <div class="kotak-tampilan">
-        <iframe id="layar-pdf"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <script>
     // ==========================================
     // UBAH KATA SANDI DI BARIS BAWAH INI:
     const SANDI_BENAR = "gsp2rw15";
@@ -286,7 +332,8 @@
       document.getElementById("konten-utama").style.display = "block";
       const iframe = document.getElementById("layar-pdf");
       if (!iframe.getAttribute("src")) {
-        iframe.src = "TrendGlobal.pdf";
+        iframe.src = "TrendGlobal.pdf#view=FitH";
+        document.getElementById("judul-pdf").textContent = "Laporan Aktif: Trend Global";
       }
     }
 
@@ -319,17 +366,21 @@
         sub.classList.add('buka');
         btn.querySelector('.panah').classList.add('putar');
         
-        document.getElementById('layar-pdf').src = fileDefault;
+        document.getElementById('layar-pdf').src = fileDefault + "#view=FitH";
         document.querySelectorAll('.tombol-menu, .tombol-sub').forEach(b => b.classList.remove('aktif'));
         btn.classList.add('aktif');
         
-        const subDesember = sub.querySelectorAll('.tombol-sub')[1];
-        if (subDesember) subDesember.classList.add('aktif');
+        const subPertama = sub.querySelectorAll('.tombol-sub')[0];
+        if (subPertama) {
+          subPertama.classList.add('aktif');
+          document.getElementById('judul-pdf').textContent = "Laporan Aktif: " + subPertama.textContent.replace(/^•\s*/, '').trim();
+        }
       }
     }
 
     function bukaFile(file, btn) {
-      document.getElementById('layar-pdf').src = file;
+      document.getElementById('layar-pdf').src = file + "#view=FitH";
+      document.getElementById('judul-pdf').textContent = "Laporan Aktif: " + btn.textContent.replace(/^•\s*/, '').trim();
 
       if (btn.classList.contains('tombol-menu')) {
         tutupSemua();
