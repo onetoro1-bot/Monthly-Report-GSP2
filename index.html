@@ -484,101 +484,102 @@
   </div>
 
   <script>
-    const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
+  const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
 
-   // ==========================================
-    // ISI DATA DARI AKUN COUNTERAPI V2 ANDA:
-    const COUNTER_WORKSPACE = "suwantoros-team-6637";
-    const COUNTER_NAME = "first-counter-6637";
-    const COUNTER_TOKEN = "ut_A4H3WfPjCum6WZJ6irvZr4bf83pmv9PEQTuUOJI6";
-    // ==========================================
+  // ==========================================
+  // ISI DATA DARI AKUN COUNTERAPI V2 ANDA:
+  const COUNTER_WORKSPACE = "suwantoros-team-6637";
+  const COUNTER_NAME = "first-counter-6637";
+  const COUNTER_TOKEN = "ut_A4H3WfPjCum6WZJ6irvZr4bf83pmv9PEQTuUOJI6";
+  // ==========================================
 
-    function perbaruiJam() {
-      const sekarang = new Date();
+  function perbaruiJam() {
+    const sekarang = new Date();
 
-      const tanggal = sekarang.toLocaleDateString("id-ID", {
-        timeZone: "Asia/Jakarta",
-        weekday: "long",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
+    const tanggal = sekarang.toLocaleDateString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      weekday: "long",
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
 
-      const waktu = sekarang.toLocaleTimeString("id-ID", {
-        timeZone: "Asia/Jakarta",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).replace(/\./g, ":");
+    const waktu = sekarang.toLocaleTimeString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).replace(/\./g, ":");
 
-      document.getElementById("jam-digital").textContent = `${tanggal} | ${waktu} WIB`;
+    const elJam = document.getElementById("jam-digital");
+    if (elJam) {
+      elJam.textContent = `${tanggal} | ${waktu} WIB`;
+    }
+  }
+
+  perbaruiJam();
+  setInterval(perbaruiJam, 1000);
+
+  function cariAngkaCounter(obj) {
+    if (!obj || typeof obj !== "object") return null;
+    const kunci = ["up_count", "count", "value", "total"];
+    for (let i = 0; i < kunci.length; i++) {
+      if (typeof obj[kunci[i]] === "number") return obj[kunci[i]];
+    }
+    if (obj.data && typeof obj.data === "object") {
+      return cariAngkaCounter(obj.data);
+    }
+    return null;
+  }
+
+  function muatJumlahPengunjung() {
+    const el = document.getElementById("jumlah-pengunjung");
+    if (!el || !COUNTER_WORKSPACE || COUNTER_WORKSPACE === "ISI_WORKSPACE_ANDA") {
+      if (el) el.textContent = "Dilihat: belum diatur";
+      return;
     }
 
-    perbaruiJam();
-    setInterval(perbaruiJam, 1000);
+    const sudahDihitung = sessionStorage.getItem("sudahDihitungRW015") === "ya";
+    const baseUrl =
+      "https://counterapi.dev" +
+      encodeURIComponent(COUNTER_WORKSPACE) +
+      "/" +
+      encodeURIComponent(COUNTER_NAME);
+    const endpoint = sudahDihitung ? baseUrl : baseUrl + "/up";
 
-    perbaruiJam();
-    setInterval(perbaruiJam, 1000);
-
-    function cariAngkaCounter(obj) {
-      if (!obj || typeof obj !== "object") return null;
-      const kunci = ["up_count", "count", "value", "total"];
-      for (let i = 0; i < kunci.length; i++) {
-        if (typeof obj[kunci[i]] === "number") return obj[kunci[i]];
+    fetch(endpoint, {
+      headers: {
+        Authorization: "Bearer " + COUNTER_TOKEN
       }
-      if (obj.data && typeof obj.data === "object") {
-        return cariAngkaCounter(obj.data);
-      }
-      return null;
-    }
-
-    function muatJumlahPengunjung() {
-      const el = document.getElementById("jumlah-pengunjung");
-      if (!el || COUNTER_WORKSPACE === "ISI_WORKSPACE_ANDA") {
-        if (el) el.textContent = "Dilihat: belum diatur";
-        return;
-      }
-
-      const sudahDihitung = sessionStorage.getItem("sudahDihitungRW015") === "ya";
-      const baseUrl =
-        "https://counterapi.dev" +
-        encodeURIComponent(COUNTER_WORKSPACE) +
-        "/" +
-        encodeURIComponent(COUNTER_NAME);
-      const endpoint = sudahDihitung ? baseUrl : baseUrl + "/up";
-
-      fetch(endpoint, {
-        headers: {
-          Authorization: "Bearer " + COUNTER_TOKEN
-        }
-      })
-        .then(function (res) {
-          return res.text().then(function (teks) {
-            if (!res.ok) {
-              throw new Error("HTTP " + res.status + ": " + teks);
-            }
-            return JSON.parse(teks);
-          });
-        })
-        .then(function (hasil) {
-          console.log("Respons CounterAPI:", hasil);
-          const angka = cariAngkaCounter(hasil);
-
-          if (angka !== null && !sudahDihitung) {
-            sessionStorage.setItem("sudahDihitungRW015", "ya");
+    })
+      .then(function (res) {
+        return res.text().then(function (teks) {
+          if (!res.ok) {
+            throw new Error("HTTP " + res.status + ": " + teks);
           }
-
-          el.textContent =
-            angka !== null
-              ? "Dilihat: " + angka.toLocaleString("id-ID") + " kali"
-              : "Dilihat: format beda";
-        })
-        .catch(function (err) {
-          console.error("Error CounterAPI:", err);
-          el.textContent = "Dilihat: gagal";
+          return JSON.parse(teks);
         });
-    }
+      })
+      .then(function (hasil) {
+        console.log("Respons CounterAPI:", hasil);
+        const angka = cariAngkaCounter(hasil);
+
+        if (angka !== null && !sudahDihitung) {
+          sessionStorage.setItem("sudahDihitungRW015", "ya");
+        }
+
+        el.textContent =
+          angka !== null
+            ? "Dilihat: " + angka.toLocaleString("id-ID") + " kali"
+            : "Dilihat: format beda";
+      })
+      .catch(function (err) {
+        console.error("Error CounterAPI:", err);
+        el.textContent = "Dilihat: gagal";
+      });
+  }
+</script>
 
 
     // ==========================================
