@@ -482,20 +482,14 @@
       <img id="isi-popup-foto" src="" alt="Foto Pengurus">
     </div>
   </div>
-
-  <script>
+<script>
     const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
 
     // ==========================================
-    // DATA AKUN COUNTERAPI V2 ANDA:
+    // DATA COUNTERAPI V2:
     const COUNTER_WORKSPACE = "suwantoros-team-6637";
     const COUNTER_NAME = "first-counter-6637";
-    const COUNTER_TOKEN = "ut_A4H3WfPjCum6WZJ6irvZr4bf83pmv9PEQTuUOJI6";
-    // ==========================================
-
-    // ==========================================
-    // UBAH KATA SANDI DI BARIS BAWAH INI:
-    const SANDI_BENAR = "gsp2rw15";
+    const COUNTER_TOKEN = "TEMPEL_TOKEN_BARU_ANDA";
     // ==========================================
 
     function perbaruiJam() {
@@ -517,10 +511,7 @@
         hour12: false
       }).replace(/\./g, ":");
 
-      const elJam = document.getElementById("jam-digital");
-      if (elJam) {
-        elJam.textContent = `${tanggal} | ${waktu} WIB`;
-      }
+      document.getElementById("jam-digital").textContent = `${tanggal} | ${waktu} WIB`;
     }
 
     perbaruiJam();
@@ -540,14 +531,14 @@
 
     function muatJumlahPengunjung() {
       const el = document.getElementById("jumlah-pengunjung");
-      if (!el || !COUNTER_WORKSPACE || COUNTER_WORKSPACE === "ISI_WORKSPACE_ANDA") {
+      if (!el || COUNTER_TOKEN === "TEMPEL_TOKEN_BARU_ANDA") {
         if (el) el.textContent = "Dilihat: belum diatur";
         return;
       }
 
       const sudahDihitung = sessionStorage.getItem("sudahDihitungRW015") === "ya";
       const baseUrl =
-        "https://api.counterapi.dev/v2/" +
+        "https://counterapi.dev" +
         encodeURIComponent(COUNTER_WORKSPACE) +
         "/" +
         encodeURIComponent(COUNTER_NAME);
@@ -584,6 +575,11 @@
           el.textContent = "Dilihat: gagal";
         });
     }
+
+    // ==========================================
+    // UBAH KATA SANDI DI BARIS BAWAH INI:
+    const SANDI_BENAR = "gsp2rw15";
+    // ==========================================
 
     window.onload = function() {
       if (sessionStorage.getItem("statusLoginRW015") === "masuk") {
@@ -643,17 +639,17 @@
     function toggleMenu(idSub, fileDefault, btn) {
       const sub = document.getElementById(idSub);
       const sedangBuka = sub.classList.contains('buka');
-      
+
       tutupSemua();
 
       if (!sedangBuka) {
         sub.classList.add('buka');
         btn.querySelector('.panah').classList.add('putar');
-        
+
         aturFilePdf(fileDefault);
         document.querySelectorAll('.tombol-menu, .tombol-sub').forEach(b => b.classList.remove('aktif'));
         btn.classList.add('aktif');
-        
+
         const subPertama = sub.querySelectorAll('.tombol-sub')[0];
         if (subPertama) {
           subPertama.classList.add('aktif');
@@ -699,5 +695,5 @@
       }
     });
   </script>
-</body>
+  
 </html>
