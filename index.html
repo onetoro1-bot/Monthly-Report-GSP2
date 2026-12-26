@@ -541,7 +541,7 @@
       return null;
     }
 
-    function muatJumlahPengunjung() {
+     function muatJumlahPengunjung() {
       const el = document.getElementById("jumlah-pengunjung");
       if (!el || !COUNTER_WORKSPACE || COUNTER_WORKSPACE === "ISI_WORKSPACE_ANDA") {
         if (el) el.textContent = "Dilihat: belum diatur";
@@ -550,7 +550,9 @@
 
       const sudahDihitung = sessionStorage.getItem("sudahDihitungRW015") === "ya";
       const baseUrl =
-        "https://counterapi.dev" +
+        "https://" +
+        "api.counterapi.dev" +
+        "/v2/" +
         encodeURIComponent(COUNTER_WORKSPACE) +
         "/" +
         encodeURIComponent(COUNTER_NAME);
@@ -587,7 +589,6 @@
           el.textContent = "Dilihat: gagal";
         });
     }
-
     window.onload = function() {
       if (sessionStorage.getItem("statusLoginRW015") === "masuk") {
         tampilkanDashboard();
