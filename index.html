@@ -55,8 +55,10 @@
 
     .kotak-jam {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
+      gap: 120px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
       font-size: 13px;
       font-weight: bold;
@@ -131,6 +133,82 @@
     .info-sidebar hr { border: 0; border-top: 1px dashed #cbd5e1; margin: 10px 0; }
     .info-sidebar .catatan { font-size: 11px; color: #64748b; font-style: italic; margin-top: 8px; }
 
+    /* Baris kontak dengan tombol View di samping nama */
+    .baris-kontak {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .tombol-view {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border: 1px solid #1d4ed8;
+      border-radius: 5px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tombol-view:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    /* Pop-up Foto Kontak */
+    .popup-foto {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10000;
+    }
+    .popup-foto.tampil { display: flex; }
+    .popup-foto-isi {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 10px;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .popup-foto-atas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .judul-popup-foto {
+      font-size: 14px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+    .tombol-close {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tombol-close:hover { background: #b91c1c; }
+    .popup-foto-isi img {
+      max-width: 82vw;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
     .tombol-keluar {
       width: 100%; margin-top: 10px; padding: 10px; background: #fee2e2;
       color: #b91c1c; border: 1px solid #fca5a5; border-radius: 8px;
@@ -169,7 +247,34 @@
       font-weight: normal;
       color: #355678;
     }
-    iframe { width: 100%; flex-grow: 1; min-height: 650px; border: none; border-radius: 6px; }
+    .kanan-info-pdf {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tombol-download {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #1d4ed8;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tombol-download:hover {
+      background: #1e3a8a;
+    }
+    iframe {
+      width: 100%;
+      height: 82vh;
+      flex-grow: 1;
+      min-height: 600px;
+      border: none;
+      border-radius: 6px;
+    }
 
     @media (max-width: 768px) { 
       .wadah-utama { flex-direction: column; } 
@@ -258,10 +363,30 @@
           <p><strong>Bekasi 17320</strong></p>
           <p>copyright2026.one.toro1@gmail.com</p>
           <hr>
-          <p>📞 <strong>Ketua RW:</strong><br>Agus Triadi [RT06]</p>
-          <p>📞 <strong>Ketua K3:</strong><br>Sujatmiko [RT02]</p>
-          <p>📞 <strong>P3TM:</strong><br>Rebianto[RT09],Syaiful[RT10]</p>
-          <p>📞 <strong>Bendahara:</strong><br>Wantoro [RT10]</p>
+          <p>📞 <strong>Ketua RW:</strong></p>
+          <div class="baris-kontak">
+            <span>Agus Triadi [RT06]</span>
+            <button type="button" class="tombol-view" onclick="bukaFoto('foto-agus-triadi.jpg', 'Ketua RW - Agus Triadi [RT06]')">View</button>
+          </div>
+          <p>📞 <strong>Ketua K3:</strong></p>
+          <div class="baris-kontak">
+            <span>Sujatmiko [RT02]</span>
+            <button type="button" class="tombol-view" onclick="bukaFoto('foto-sujatmiko.jpg', 'Ketua K3 - Sujatmiko [RT02]')">View</button>
+          </div>
+          <p>📞 <strong>P3TM:</strong></p>
+          <div class="baris-kontak">
+            <span>Rebianto [RT09]</span>
+            <button type="button" class="tombol-view" onclick="bukaFoto('foto-rebianto.jpg', 'P3TM - Rebianto [RT09]')">View</button>
+          </div>
+          <div class="baris-kontak">
+            <span>Syaiful [RT10]</span>
+            <button type="button" class="tombol-view" onclick="bukaFoto('foto-syaiful.jpg', 'P3TM - Syaiful [RT10]')">View</button>
+          </div>
+          <p>📞 <strong>Bendahara:</strong></p>
+          <div class="baris-kontak">
+            <span>Wantoro [RT10]</span>
+            <button type="button" class="tombol-view" onclick="bukaFoto('foto-wantoro.jpg', 'Bendahara - Wantoro [RT10]')">View</button>
+          </div>
           <p class="catatan">*Data diperbarui setiap awal bulan.</p>
         </div>
       </div>
@@ -270,14 +395,30 @@
       <div class="kotak-tampilan">
         <div class="info-atas-pdf">
           <span id="judul-pdf">Laporan Aktif: Trend Global</span>
-          <span class="catatan-pdf">Untuk melihat Rincian Detail ada di sub Catatan IN/OUT Bulanan</span>
+          <div class="kanan-info-pdf">
+            <span class="catatan-pdf">Untuk melihat Rincian Detail ada di sub Catatan IN/OUT Bulanan</span>
+            <a id="tombol-download-pdf" class="tombol-download" href="TrendGlobal.pdf" target="_blank" rel="noopener noreferrer">⬇ Download PDF</a>
+          </div>
         </div>
         <iframe id="layar-pdf"></iframe>
       </div>
     </div>
   </div>
 
+  <!-- POP-UP FOTO KONTAK -->
+  <div id="popup-foto" class="popup-foto" onclick="tutupFotoLuar(event)">
+    <div class="popup-foto-isi">
+      <div class="popup-foto-atas">
+        <span id="judul-popup-foto" class="judul-popup-foto">Foto Pengurus</span>
+        <button type="button" class="tombol-close" onclick="tutupFoto()">Close</button>
+      </div>
+      <img id="isi-popup-foto" src="" alt="Foto Pengurus">
+    </div>
+  </div>
+
   <script>
+    const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
+
     function perbaruiJam() {
       const sekarang = new Date();
 
@@ -327,12 +468,18 @@
       }
     }
 
+    function aturFilePdf(file) {
+      document.getElementById("layar-pdf").src = file + PDF_PARAMS;
+      const tombolDownload = document.getElementById("tombol-download-pdf");
+      tombolDownload.href = file;
+    }
+
     function tampilkanDashboard() {
       document.getElementById("layar-login").style.display = "none";
       document.getElementById("konten-utama").style.display = "block";
       const iframe = document.getElementById("layar-pdf");
       if (!iframe.getAttribute("src")) {
-        iframe.src = "TrendGlobal.pdf#view=FitH";
+        aturFilePdf("TrendGlobal.pdf");
         document.getElementById("judul-pdf").textContent = "Laporan Aktif: Trend Global";
       }
     }
@@ -366,7 +513,7 @@
         sub.classList.add('buka');
         btn.querySelector('.panah').classList.add('putar');
         
-        document.getElementById('layar-pdf').src = fileDefault + "#view=FitH";
+        aturFilePdf(fileDefault);
         document.querySelectorAll('.tombol-menu, .tombol-sub').forEach(b => b.classList.remove('aktif'));
         btn.classList.add('aktif');
         
@@ -379,7 +526,7 @@
     }
 
     function bukaFile(file, btn) {
-      document.getElementById('layar-pdf').src = file + "#view=FitH";
+      aturFilePdf(file);
       document.getElementById('judul-pdf').textContent = "Laporan Aktif: " + btn.textContent.replace(/^•\s*/, '').trim();
 
       if (btn.classList.contains('tombol-menu')) {
@@ -391,6 +538,29 @@
         btn.classList.add('aktif');
       }
     }
+
+    function bukaFoto(namaFile, judul) {
+      document.getElementById('isi-popup-foto').src = namaFile;
+      document.getElementById('judul-popup-foto').textContent = judul;
+      document.getElementById('popup-foto').classList.add('tampil');
+    }
+
+    function tutupFoto() {
+      document.getElementById('popup-foto').classList.remove('tampil');
+      document.getElementById('isi-popup-foto').src = '';
+    }
+
+    function tutupFotoLuar(event) {
+      if (event.target.id === 'popup-foto') {
+        tutupFoto();
+      }
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        tutupFoto();
+      }
+    });
   </script>
 </body>
 </html>
