@@ -101,12 +101,22 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      gap: 120px;
+      gap: 48px;
       flex-wrap: wrap;
       margin-bottom: 14px;
       font-size: 13px;
       font-weight: bold;
       color: #1e3a8a;
+    }
+    .badge-pengunjung {
+      margin-left: auto;
+      padding: 4px 10px;
+      background: #e8f1fb;
+      border: 1px solid #bfd4ec;
+      border-radius: 6px;
+      color: #163a5f;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     .wadah-utama { 
@@ -322,7 +332,8 @@
 
     @media (max-width: 768px) { 
       .wadah-utama { flex-direction: column; } 
-      .kotak-menu { width: 100%; box-sizing: border-box; } 
+      .kotak-menu { width: 100%; box-sizing: border-box; }
+      .badge-pengunjung { margin-left: 0; }
     }
   </style>
 </head>
@@ -357,10 +368,11 @@
       </div>
     </div>
 
-    <!-- Tempat jam ditampilkan -->
+    <!-- Tempat jam dan jumlah pengunjung ditampilkan -->
     <div class="kotak-jam">
       <span id="jam-digital">--:--:-- WIB</span>
       <span> [BENDAHARA 1]  KHUSUS KEUANGAN PEMASUKAN DARI WARGA RW 015,[P3TM HAK MUTLAK PUNYA ANGGOTA P3TM SAJA] </span>
+      <span id="jumlah-pengunjung" class="badge-pengunjung">Dilihat: ... kali</span>
     </div>
 
     <div class="wadah-utama">
@@ -474,6 +486,13 @@
   <script>
     const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
 
+   // ==========================================
+    // ISI DATA DARI AKUN COUNTERAPI V2 ANDA:
+    const COUNTER_WORKSPACE = "suwantoros-team-6637";
+    const COUNTER_NAME = "first-counter-6637";
+    const COUNTER_TOKEN = "ut_A4H3WfPjCum6WZJ6irvZr4bf83pmv9PEQTuUOJI6";
+    // ==========================================
+
     function perbaruiJam() {
       const sekarang = new Date();
 
@@ -498,6 +517,44 @@
 
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
+
+    function muatJumlahPengunjung() {
+      const el = document.getElementById("jumlah-pengunjung");
+      if (!el || COUNTER_WORKSPACE === "ISI_WORKSPACE_ANDA") {
+        if (el) el.textContent = "Dilihat: belum diatur";
+        return;
+      }
+
+      const sudahDihitung = sessionStorage.getItem("sudahDihitungRW015") === "ya";
+      const baseUrl = `https://counterapi.dev{encodeURIComponent(COUNTER_WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}`;
+      const endpoint = sudahDihitung ? baseUrl : `${baseUrl}/up`;
+
+      fetch(endpoint, {
+        headers: {
+          Authorization: `Bearer ${COUNTER_TOKEN}`
+        }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Gagal memuat counter");
+          return res.json();
+        })
+        .then(function (hasil) {
+          const angka =
+            (hasil && hasil.data && typeof hasil.data.up_count === "number" && hasil.data.up_count) ||
+            (typeof hasil.count === "number" ? hasil.count : null);
+
+          if (!sudahDihitung) {
+            sessionStorage.setItem("sudahDihitungRW015", "ya");
+          }
+
+          el.textContent = angka !== null
+            ? "Dilihat: " + angka.toLocaleString("id-ID") + " kali"
+            : "Dilihat: -";
+        })
+        .catch(function () {
+          el.textContent = "Dilihat: -";
+        });
+    }
 
     // ==========================================
     // UBAH KATA SANDI DI BARIS BAWAH INI:
@@ -537,6 +594,7 @@
         aturFilePdf("TrendGlobal.pdf");
         document.getElementById("judul-pdf").textContent = "Laporan Aktif: Trend Global";
       }
+      muatJumlahPengunjung();
     }
 
     function keluarAkun() {
