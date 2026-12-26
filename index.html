@@ -518,6 +518,21 @@
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
 
+    perbaruiJam();
+    setInterval(perbaruiJam, 1000);
+
+    function cariAngkaCounter(obj) {
+      if (!obj || typeof obj !== "object") return null;
+      const kunci = ["up_count", "count", "value", "total"];
+      for (let i = 0; i < kunci.length; i++) {
+        if (typeof obj[kunci[i]] === "number") return obj[kunci[i]];
+      }
+      if (obj.data && typeof obj.data === "object") {
+        return cariAngkaCounter(obj.data);
+      }
+      return null;
+    }
+
     function muatJumlahPengunjung() {
       const el = document.getElementById("jumlah-pengunjung");
       if (!el || COUNTER_WORKSPACE === "ISI_WORKSPACE_ANDA") {
@@ -526,35 +541,45 @@
       }
 
       const sudahDihitung = sessionStorage.getItem("sudahDihitungRW015") === "ya";
-      const baseUrl = `https://counterapi.dev{encodeURIComponent(COUNTER_WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}`;
-      const endpoint = sudahDihitung ? baseUrl : `${baseUrl}/up`;
+      const baseUrl =
+        "https://counterapi.dev" +
+        encodeURIComponent(COUNTER_WORKSPACE) +
+        "/" +
+        encodeURIComponent(COUNTER_NAME);
+      const endpoint = sudahDihitung ? baseUrl : baseUrl + "/up";
 
       fetch(endpoint, {
         headers: {
-          Authorization: `Bearer ${COUNTER_TOKEN}`
+          Authorization: "Bearer " + COUNTER_TOKEN
         }
       })
         .then(function (res) {
-          if (!res.ok) throw new Error("Gagal memuat counter");
-          return res.json();
+          return res.text().then(function (teks) {
+            if (!res.ok) {
+              throw new Error("HTTP " + res.status + ": " + teks);
+            }
+            return JSON.parse(teks);
+          });
         })
         .then(function (hasil) {
-          const angka =
-            (hasil && hasil.data && typeof hasil.data.up_count === "number" && hasil.data.up_count) ||
-            (typeof hasil.count === "number" ? hasil.count : null);
+          console.log("Respons CounterAPI:", hasil);
+          const angka = cariAngkaCounter(hasil);
 
-          if (!sudahDihitung) {
+          if (angka !== null && !sudahDihitung) {
             sessionStorage.setItem("sudahDihitungRW015", "ya");
           }
 
-          el.textContent = angka !== null
-            ? "Dilihat: " + angka.toLocaleString("id-ID") + " kali"
-            : "Dilihat: -";
+          el.textContent =
+            angka !== null
+              ? "Dilihat: " + angka.toLocaleString("id-ID") + " kali"
+              : "Dilihat: format beda";
         })
-        .catch(function () {
-          el.textContent = "Dilihat: -";
+        .catch(function (err) {
+          console.error("Error CounterAPI:", err);
+          el.textContent = "Dilihat: gagal";
         });
     }
+
 
     // ==========================================
     // UBAH KATA SANDI DI BARIS BAWAH INI:
