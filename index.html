@@ -543,8 +543,7 @@
         elJam.textContent = tanggal + " | " + waktu + " WIB";
       }
     }
-
-    (function pasangBadgePengunjung() {
+(function pasangBadgePengunjung() {
       const img = document.getElementById("badge-hits");
       if (!img) return;
 
@@ -569,18 +568,29 @@
 
       const host = "hitscounter" + ".dev";
       const path = "/api/hit";
-      const params = new URLSearchParams({
-        url: alamatDasar + "?periode=" + periodeBulan,
-        label: "Dilihat " + labelBulan,
-        icon: "github",
-        color: "#198754",
-        message: "",
-        style: "flat",
-        tz: "Asia/Jakarta"
-      });
+      const urlPeriode = alamatDasar.replace(/\/$/, "") + "/periode-" + periodeBulan;
 
-      img.src = "https://" + host + path + "?" + params.toString();
+      function buatUrlBadge(teksLabel) {
+        return (
+          "https://" + host + path +
+          "?url=" + encodeURIComponent(urlPeriode) +
+          "&label=" + encodeURIComponent(teksLabel) +
+          "&icon=github" +
+          "&color=" + encodeURIComponent("#198754") +
+          "&message=" +
+          "&style=flat" +
+          "&tz=" + encodeURIComponent("Asia/Jakarta")
+        );
+      }
+
+      img.onerror = function () {
+        img.onerror = null;
+        img.src = buatUrlBadge("Dilihat");
+      };
+
+      img.src = buatUrlBadge("Dilihat " + labelBulan);
     })();
+    
 
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
