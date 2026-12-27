@@ -112,6 +112,8 @@
       margin-left: auto;
       flex-shrink: 0;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
       padding: 4px 10px;
       background: #e8f1fb;
       border: 1px solid #bfd4ec;
@@ -119,6 +121,10 @@
       color: #163a5f;
       font-size: 12px;
       font-weight: bold;
+    }
+    .badge-pengunjung img {
+      height: 20px;
+      display: block;
     }
 
     .wadah-utama { 
@@ -332,6 +338,10 @@
       border-radius: 6px;
     }
 
+    @media (max-width: 1100px) {
+      .kotak-jam { flex-wrap: wrap; gap: 12px; }
+    }
+
     @media (max-width: 768px) { 
       .kotak-jam { flex-wrap: wrap; gap: 8px; }
       .wadah-utama { flex-direction: column; } 
@@ -529,6 +539,33 @@
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
 
+    function tampilkanBadgeSvgCadangan(el, sudahDihitung) {
+      const query = new URLSearchParams({
+        ns: COUNTER_NS,
+        action: COUNTER_ACTION,
+        key: COUNTER_KEY,
+        style: "flat",
+        label: "Dilihat",
+        color: "1d4ed8",
+        readOnly: sudahDihitung ? "true" : "false"
+      });
+
+      const img = document.createElement("img");
+      img.alt = "Jumlah pengunjung";
+      img.src = `https://counterapi.com{query.toString()}`;
+      img.onload = function () {
+        if (!sudahDihitung) {
+          sessionStorage.setItem("rw015_sudah_dihitung", "1");
+        }
+      };
+      img.onerror = function () {
+        el.textContent = "Dilihat: gagal";
+      };
+
+      el.textContent = "";
+      el.appendChild(img);
+    }
+
     function muatJumlahPengunjung() {
       const el = document.getElementById("jumlah-pengunjung");
       if (!el) return;
@@ -554,7 +591,7 @@
       const timer = setTimeout(() => {
         delete window[namaCallback];
         script.remove();
-        el.textContent = "Dilihat: gagal";
+        tampilkanBadgeSvgCadangan(el, sudahDihitung);
       }, 8000);
 
       window[namaCallback] = function (data) {
@@ -564,7 +601,7 @@
 
         const total = data && (data.value ?? data.count);
         if (total === undefined) {
-          el.textContent = "Dilihat: gagal";
+          tampilkanBadgeSvgCadangan(el, sudahDihitung);
           return;
         }
 
@@ -578,7 +615,7 @@
         clearTimeout(timer);
         delete window[namaCallback];
         script.remove();
-        el.textContent = "Dilihat: gagal";
+        tampilkanBadgeSvgCadangan(el, sudahDihitung);
       };
 
       script.src = `${base}?${params.join("&")}`;
