@@ -101,7 +101,7 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      gap: 120px;
+      gap: 16px;
       flex-wrap: nowrap;
       margin-bottom: 10px;
       font-size: 13px;
@@ -490,10 +490,10 @@
     const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
 
     // ==========================================
-    // KONFIGURASI COUNTER API PUBLIK (counterapi.com):
-    const COUNTER_NS = "rw015-gsp2.github.io";
-    const COUNTER_ACTION = "view";
-    const COUNTER_KEY = "dashboard-keuangan";
+    // DATA AKUN COUNTERAPI V2 ANDA:
+    const COUNTER_WORKSPACE = "suwantoros-team-6637";
+    const COUNTER_NAME = "first-counter-6637";
+    const COUNTER_TOKEN = "ut_A4H3WfPjCum6WZJ6irvZr4bf83pmv9PEQTuUOJI6";
     // ==========================================
 
     // ==========================================
@@ -529,62 +529,43 @@
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
 
-    function muatJumlahPengunjung() {
-      const el = document.getElementById("jumlah-pengunjung");
-      if (!el) return;
-
-      const sudahDihitung = sessionStorage.getItem("rw015_sudah_dihitung") === "1";
-      const namaCallback = "cbCounterRW015_" + Date.now();
-      const base =
-        "https://counterapi.com/api/" +
-        encodeURIComponent(COUNTER_NS) +
-        "/" +
-        encodeURIComponent(COUNTER_ACTION) +
-        "/" +
-        encodeURIComponent(COUNTER_KEY);
-
-      const params = [`callback=${namaCallback}`];
-      if (sudahDihitung) {
-        params.push("readOnly=true");
+    function cariAngkaCounter(obj) {
+      if (!obj || typeof obj !== "object") return null;
+      const kunci = ["up_count", "count", "value", "total"];
+      for (let i = 0; i < kunci.length; i++) {
+        if (typeof obj[kunci[i]] === "number") return obj[kunci[i]];
       }
-
-      const script = document.createElement("script");
-      script.async = true;
-
-      const timer = setTimeout(() => {
-        delete window[namaCallback];
-        script.remove();
-        el.textContent = "Dilihat: gagal";
-      }, 8000);
-
-      window[namaCallback] = function (data) {
-        clearTimeout(timer);
-        delete window[namaCallback];
-        script.remove();
-
-        const total = data && (data.value ?? data.count);
-        if (total === undefined) {
-          el.textContent = "Dilihat: gagal";
-          return;
-        }
-
-        if (!sudahDihitung) {
-          sessionStorage.setItem("rw015_sudah_dihitung", "1");
-        }
-        el.textContent = "Dilihat: " + Number(total).toLocaleString("id-ID") + " kali";
-      };
-
-      script.onerror = function () {
-        clearTimeout(timer);
-        delete window[namaCallback];
-        script.remove();
-        el.textContent = "Dilihat: gagal";
-      };
-
-      script.src = `${base}?${params.join("&")}`;
-      document.head.appendChild(script);
+      if (obj.data && typeof obj.data === "object") {
+        return cariAngkaCounter(obj.data);
+      }
+      return null;
     }
 
+     async function muatJumlahPengunjung() {
+  const el = document.getElementById('jumlah-pengunjung');
+  if (!el) return;
+
+  const sudahDihitung = sessionStorage.getItem('rw015_sudah_dihitung') === '1';
+  const base = 'https://counterapi.com';
+  const url = sudahDihitung ? `${base}?readOnly=true` : base;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const data = await res.json();
+    const total = data.value ?? data.count;
+    if (total === undefined) throw new Error('Angka tidak ditemukan');
+
+    if (!sudahDihitung) {
+      sessionStorage.setItem('rw015_sudah_dihitung', '1');
+    }
+    el.textContent = Number(total).toLocaleString('id-ID');
+  } catch (err) {
+    console.error('Error counter:', err);
+    el.textContent = 'gagal';
+  }
+}
     window.onload = function() {
       if (sessionStorage.getItem("statusLoginRW015") === "masuk") {
         tampilkanDashboard();
