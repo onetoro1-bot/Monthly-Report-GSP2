@@ -529,27 +529,25 @@
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
 
-     async function muatJumlahPengunjung() {
+    async function muatJumlahPengunjung() {
       const el = document.getElementById("jumlah-pengunjung");
       if (!el) return;
 
       const sudahDihitung = sessionStorage.getItem("rw015_sudah_dihitung") === "1";
-      const ns = encodeURIComponent(COUNTER_NS);
-      const action = encodeURIComponent(COUNTER_ACTION);
-      const key = encodeURIComponent(COUNTER_KEY);
-      const query = sudahDihitung ? "?readOnly=true" : "";
-      const url = `https://counterapi.com{ns}/${action}/${key}${query}`;
+      const base =
+        "https://counterapi.com" +
+        encodeURIComponent(COUNTER_NS) +
+        "/" +
+        encodeURIComponent(COUNTER_ACTION) +
+        "/" +
+        encodeURIComponent(COUNTER_KEY);
+      const url = sudahDihitung ? `${base}?readOnly=true` : base;
 
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-        const teks = await res.text();
-        if (teks.trim().startsWith("<")) {
-          throw new Error("Server mengembalikan HTML, bukan JSON");
-        }
-
-        const data = JSON.parse(teks);
+        const data = await res.json();
         const total = data.value ?? data.count;
         if (total === undefined) throw new Error("Angka tidak ditemukan");
 
