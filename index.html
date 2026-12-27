@@ -532,7 +532,7 @@
 
       const elJam = document.getElementById("jam-digital");
       if (elJam) {
-        elJam.textContent = `${tanggal} | ${waktu} WIB`;
+        elJam.textContent = `${tanggal} | ${waktu}`;
       }
     }
 
@@ -540,27 +540,31 @@
     setInterval(perbaruiJam, 1000);
 
     function tampilkanBadgeSvgCadangan(el, sudahDihitung) {
-      const query = new URLSearchParams({
-        ns: COUNTER_NS,
-        action: COUNTER_ACTION,
-        key: COUNTER_KEY,
-        style: "flat",
-        label: "Dilihat",
-        color: "1d4ed8",
-        readOnly: sudahDihitung ? "true" : "false"
-      });
+  const query = new URLSearchParams({
+    ns: COUNTER_NS,
+    action: COUNTER_ACTION,
+    key: COUNTER_KEY,
+    style: "flat",
+    label: "Dilihat",
+    color: "1d4ed8",
+    readOnly: sudahDihitung ? "true" : "false"
+  });
 
-      const img = document.createElement("img");
-      img.alt = "Jumlah pengunjung";
-      img.src = `https://counterapi.com{query.toString()}`;
-      img.onload = function () {
-        if (!sudahDihitung) {
-          sessionStorage.setItem("rw015_sudah_dihitung", "1");
-        }
-      };
-      img.onerror = function () {
-        el.textContent = "Dilihat: gagal";
-      };
+  const img = document.createElement("img");
+  img.alt = "Jumlah pengunjung";
+  img.src = "https://counterapi.com" + "/counter.svg?" + query.toString();
+  img.onload = function () {
+    if (!sudahDihitung) {
+      sessionStorage.setItem("rw015_sudah_dihitung", "1");
+    }
+  };
+  img.onerror = function () {
+    el.textContent = "Dilihat: gagal";
+  };
+
+  el.textContent = "";
+  el.appendChild(img);
+}
 
       el.textContent = "";
       el.appendChild(img);
