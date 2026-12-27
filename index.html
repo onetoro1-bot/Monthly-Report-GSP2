@@ -543,7 +543,7 @@
         elJam.textContent = tanggal + " | " + waktu + " WIB";
       }
     }
- (function pasangBadgePengunjung() {
+  (function pasangBadgePengunjung() {
       const img = document.getElementById("badge-hits");
       if (!img) return;
 
@@ -566,52 +566,35 @@
         year: "numeric"
       }).format(sekarang).replace(/\./g, "");
 
-      const kunciCache = "rw015_badge_svg_" + periodeBulan;
-      const svgTersimpan = sessionStorage.getItem(kunciCache);
-      if (svgTersimpan) {
-        img.src = svgTersimpan;
-        return;
-      }
+      const kunciSesi = "rw015_sudah_hitung_" + periodeBulan;
+      const sudahDihitung = sessionStorage.getItem(kunciSesi) === "1";
 
       const host = "hitscounter" + ".dev";
       const path = "/api/hit";
-      const urlPeriode = alamatDasar.replace(/\/$/, "") + "/periode-" + periodeBulan;
+      const dasarBersih = alamatDasar.replace(/\/$/, "");
+      const urlTarget = sudahDihitung
+        ? dasarBersih + "/refresh-" + periodeBulan
+        : dasarBersih + "/periode-" + periodeBulan;
 
-      function buatUrlBadge(teksLabel) {
-        return (
-          "https://" + host + path +
-          "?url=" + encodeURIComponent(urlPeriode) +
-          "&label=" + encodeURIComponent(teksLabel) +
-          "&icon=github" +
-          "&color=" + encodeURIComponent("#198754") +
-          "&message=" +
-          "&style=flat" +
-          "&tz=" + encodeURIComponent("Asia/Jakarta")
-        );
-      }
+      const teksLabel = sudahDihitung
+        ? "Sesi aktif " + labelBulan
+        : "Dilihat " + labelBulan;
 
-      const urlUtama = buatUrlBadge("Dilihat " + labelBulan);
+      img.onload = function () {
+        if (!sudahDihitung) {
+          sessionStorage.setItem(kunciSesi, "1");
+        }
+      };
 
-      fetch(urlUtama)
-        .then(function (res) {
-          if (!res.ok) throw new Error("Gagal memuat badge");
-          return res.text();
-        })
-        .then(function (svg) {
-          if (!svg || svg.indexOf("<svg") === -1) {
-            throw new Error("Format bukan SVG");
-          }
-          const dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-          sessionStorage.setItem(kunciCache, dataUrl);
-          img.src = dataUrl;
-        })
-        .catch(function () {
-          img.onerror = function () {
-            img.onerror = null;
-            img.src = buatUrlBadge("Dilihat");
-          };
-          img.src = urlUtama;
-        });
+      img.src =
+        "https://" + host + path +
+        "?url=" + encodeURIComponent(urlTarget) +
+        "&label=" + encodeURIComponent(teksLabel) +
+        "&icon=github" +
+        "&color=" + encodeURIComponent(sudahDihitung ? "#1d4ed8" : "#198754") +
+        "&message=" +
+        "&style=flat" +
+        "&tz=" + encodeURIComponent("Asia/Jakarta");
     })();
 
     perbaruiJam();
