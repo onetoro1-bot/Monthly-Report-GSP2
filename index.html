@@ -569,29 +569,49 @@
       const kunciSesi = "rw015_sudah_hitung_" + periodeBulan;
       const sudahDihitung = sessionStorage.getItem(kunciSesi) === "1";
 
+      if (sudahDihitung) {
+        const badgeStatis = document.createElement("span");
+        badgeStatis.className = "badge-hits";
+        badgeStatis.style.display = "inline-flex";
+        badgeStatis.style.alignItems = "center";
+        badgeStatis.style.borderRadius = "3px";
+        badgeStatis.style.overflow = "hidden";
+        badgeStatis.style.fontSize = "11px";
+        badgeStatis.style.fontWeight = "normal";
+        badgeStatis.style.lineHeight = "20px";
+
+        const kiri = document.createElement("span");
+        kiri.textContent = "Dilihat " + labelBulan;
+        kiri.style.background = "#555555";
+        kiri.style.color = "#ffffff";
+        kiri.style.padding = "0 7px";
+
+        const kanan = document.createElement("span");
+        kanan.textContent = "Tercatat";
+        kanan.style.background = "#198754";
+        kanan.style.color = "#ffffff";
+        kanan.style.padding = "0 7px";
+
+        badgeStatis.appendChild(kiri);
+        badgeStatis.appendChild(kanan);
+        img.replaceWith(badgeStatis);
+        return;
+      }
+
       const host = "hitscounter" + ".dev";
       const path = "/api/hit";
-      const dasarBersih = alamatDasar.replace(/\/$/, "");
-      const urlTarget = sudahDihitung
-        ? dasarBersih + "/refresh-" + periodeBulan
-        : dasarBersih + "/periode-" + periodeBulan;
-
-      const teksLabel = sudahDihitung
-        ? "Sesi aktif " + labelBulan
-        : "Dilihat " + labelBulan;
+      const urlPeriode = alamatDasar.replace(/\/$/, "") + "/periode-" + periodeBulan;
 
       img.onload = function () {
-        if (!sudahDihitung) {
-          sessionStorage.setItem(kunciSesi, "1");
-        }
+        sessionStorage.setItem(kunciSesi, "1");
       };
 
       img.src =
         "https://" + host + path +
-        "?url=" + encodeURIComponent(urlTarget) +
-        "&label=" + encodeURIComponent(teksLabel) +
+        "?url=" + encodeURIComponent(urlPeriode) +
+        "&label=" + encodeURIComponent("Dilihat " + labelBulan) +
         "&icon=github" +
-        "&color=" + encodeURIComponent(sudahDihitung ? "#1d4ed8" : "#198754") +
+        "&color=" + encodeURIComponent("#198754") +
         "&message=" +
         "&style=flat" +
         "&tz=" + encodeURIComponent("Asia/Jakarta");
