@@ -101,12 +101,18 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      gap: 120px;
+      gap: 24px;
       flex-wrap: nowrap;
       margin-bottom: 10px;
       font-size: 13px;
       font-weight: bold;
       color: #1e3a8a;
+    }
+    .badge-hits {
+      margin-left: auto;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
     }
 
     .wadah-utama { 
@@ -322,6 +328,7 @@
 
     @media (max-width: 768px) { 
       .kotak-jam { flex-wrap: wrap; gap: 8px; }
+      .badge-hits { margin-left: 0; }
       .wadah-utama { flex-direction: column; } 
       .kotak-menu { width: 100%; box-sizing: border-box; }
     }
@@ -358,10 +365,15 @@
       </div>
     </div>
 
-    <!-- Tempat jam ditampilkan -->
+    <!-- Tempat jam dan badge jumlah pengunjung ditampilkan -->
     <div class="kotak-jam">
       <span id="jam-digital">--:--:-- WIB</span>
       <span> [BENDAHARA 1]  KHUSUS KEUANGAN PEMASUKAN DARI WARGA RW 015,[P3TM HAK MUTLAK PUNYA ANGGOTA P3TM SAJA] </span>
+      <img
+        class="badge-hits"
+        src="https://hitscounter.dev"
+        alt="Jumlah Pengunjung"
+      >
     </div>
 
     <div class="wadah-utama">
