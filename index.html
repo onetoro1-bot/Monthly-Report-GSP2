@@ -544,26 +544,43 @@
       }
     }
 
-    function pasangBadgePengunjung() {
-      if (badgeSudahDimuat) return;
+    (function pasangBadgePengunjung() {
       const img = document.getElementById("badge-hits");
       if (!img) return;
-      badgeSudahDimuat = true;
 
-      const alamatSitus = window.location.protocol.startsWith("http")
-        ? window.location.origin + window.location.pathname
-        : "https://github.io";
+      const sekarang = new Date();
+      const alamatDasar = (
+        window.location.protocol.startsWith("http")
+          ? window.location.origin + window.location.pathname
+          : "https://github.io"
+      ).replace(/index\.html$/i, "");
+
+      const periodeBulan = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Jakarta",
+        year: "numeric",
+        month: "2-digit"
+      }).format(sekarang);
+
+      const labelBulan = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        month: "short",
+        year: "numeric"
+      }).format(sekarang).replace(/\./g, "");
+
+      const host = "hitscounter" + ".dev";
+      const path = "/api/hit";
       const params = new URLSearchParams({
-        url: alamatSitus,
-        label: "Dilihat",
+        url: alamatDasar + "?periode=" + periodeBulan,
+        label: "Dilihat " + labelBulan,
         icon: "github",
         color: "#198754",
         message: "",
         style: "flat",
         tz: "Asia/Jakarta"
       });
-      img.src = "https://hitscounter.dev?" + params.toString();
-    }
+
+      img.src = "https://" + host + path + "?" + params.toString();
+    })();
 
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
