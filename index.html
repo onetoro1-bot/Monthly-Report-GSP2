@@ -541,54 +541,31 @@
       return null;
     }
 
-     function muatJumlahPengunjung() {
-      const el = document.getElementById("jumlah-pengunjung");
-      if (!el || !COUNTER_WORKSPACE || COUNTER_WORKSPACE === "ISI_WORKSPACE_ANDA") {
-        if (el) el.textContent = "Dilihat: belum diatur";
-        return;
-      }
+     async function muatJumlahPengunjung() {
+  const el = document.getElementById('jumlah-pengunjung');
+  if (!el) return;
 
-      const sudahDihitung = sessionStorage.getItem("sudahDihitungRW015") === "ya";
-      const baseUrl =
-        "https://" +
-        "api.counterapi.dev" +
-        "/v2/" +
-        encodeURIComponent(COUNTER_WORKSPACE) +
-        "/" +
-        encodeURIComponent(COUNTER_NAME);
-      const endpoint = sudahDihitung ? baseUrl : baseUrl + "/up";
+  const sudahDihitung = sessionStorage.getItem('rw015_sudah_dihitung') === '1';
+  const base = 'https://counterapi.com';
+  const url = sudahDihitung ? `${base}?readOnly=true` : base;
 
-      fetch(endpoint, {
-        headers: {
-          Authorization: "Bearer " + COUNTER_TOKEN
-        }
-      })
-        .then(function (res) {
-          return res.text().then(function (teks) {
-            if (!res.ok) {
-              throw new Error("HTTP " + res.status + ": " + teks);
-            }
-            return JSON.parse(teks);
-          });
-        })
-        .then(function (hasil) {
-          console.log("Respons CounterAPI:", hasil);
-          const angka = cariAngkaCounter(hasil);
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-          if (angka !== null && !sudahDihitung) {
-            sessionStorage.setItem("sudahDihitungRW015", "ya");
-          }
+    const data = await res.json();
+    const total = data.value ?? data.count;
+    if (total === undefined) throw new Error('Angka tidak ditemukan');
 
-          el.textContent =
-            angka !== null
-              ? "Dilihat: " + angka.toLocaleString("id-ID") + " kali"
-              : "Dilihat: format beda";
-        })
-        .catch(function (err) {
-          console.error("Error CounterAPI:", err);
-          el.textContent = "Dilihat: gagal";
-        });
+    if (!sudahDihitung) {
+      sessionStorage.setItem('rw015_sudah_dihitung', '1');
     }
+    el.textContent = Number(total).toLocaleString('id-ID');
+  } catch (err) {
+    console.error('Error counter:', err);
+    el.textContent = 'gagal';
+  }
+}
     window.onload = function() {
       if (sessionStorage.getItem("statusLoginRW015") === "masuk") {
         tampilkanDashboard();
