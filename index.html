@@ -628,6 +628,31 @@
         tutupFoto();
       }
     });
+	
+	  perbaruiJam();
+    setInterval(perbaruiJam, 1000);
+	(function pasangBadgePengunjung() {
+      const img = document.getElementById("badge-hits");
+      if (!img) return;
+
+      const alamatSitus = window.location.protocol.startsWith("http")
+        ? window.location.origin + window.location.pathname
+        : "https://github.io";
+
+      const host = "hitscounter" + ".dev";
+      const path = "/api/hit";
+      const params = new URLSearchParams({
+        url: alamatSitus,
+        label: "Dilihat",
+        icon: "github",
+        color: "#198754",
+        message: "",
+        style: "flat",
+        tz: "Asia/Jakarta"
+      });
+
+      img.src = "https://" + host + path + "?" + params.toString();
+    })();
   </script>
 </body>
 </html>
