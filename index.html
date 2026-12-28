@@ -401,6 +401,42 @@
       .wadah-utama { flex-direction: column; }
       .kotak-menu { width: 100%; box-sizing: border-box; }
     }
+	@media (min-width: 900px) {
+  html, body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .wadah-utama {
+    height: calc(100vh - 110px);
+    margin-bottom: 0;
+    align-items: stretch;
+  }
+
+  /* Sidebar kiri tetap bisa di-scroll sendiri jika daftar tombolnya panjang */
+  .kotak-menu {
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  /* Area kanan tempat info atas PDF + iframe */
+  .area-pdf {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  iframe {
+    width: 100%;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+}
   </style>
 </head>
 <body>
