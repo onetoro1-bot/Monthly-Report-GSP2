@@ -113,9 +113,9 @@
 
     .kotak-jam {
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
-      gap: 120px;
+      gap: 14px;
       flex-wrap: nowrap;
       margin-bottom: 10px;
       font-size: 12px;
@@ -126,14 +126,48 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .kotak-jam > span:nth-child(2) {
+    .info-tengah-jam {
+      flex: 1;
+      text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
     }
+    .area-kanan-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .label-warga-aktif {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      color: #1e3a8a;
+      font-size: 11px;
+      font-weight: bold;
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tombol-keluar-atas {
+      padding: 3px 8px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tombol-keluar-atas:hover { background: #fecaca; }
     .badge-hits {
-      margin-left: auto;
       height: 20px;
       flex-shrink: 0;
       display: block;
@@ -302,20 +336,6 @@
       border-radius: 6px;
     }
 
-    .tombol-keluar {
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px;
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .tombol-keluar:hover { background: #fecaca; }
-
     /* Kolom Kanan (Info Atas + Layar PDF) */
     .kotak-tampilan {
       flex-grow: 1;
@@ -376,7 +396,8 @@
 
     @media (max-width: 768px) {
       .kotak-jam { flex-wrap: wrap; gap: 8px; }
-      .badge-hits { margin-left: 0; }
+      .info-tengah-jam { text-align: left; flex-basis: 100%; }
+      .area-kanan-bar { flex-wrap: wrap; }
       .wadah-utama { flex-direction: column; }
       .kotak-menu { width: 100%; box-sizing: border-box; }
     }
@@ -414,11 +435,15 @@
       </div>
     </div>
 
-    <!-- Tempat jam dan badge jumlah pengunjung ditampilkan -->
+    <!-- Bar atas: jam, keterangan, nama warga aktif, dan badge jumlah pengunjung -->
     <div class="kotak-jam">
       <span id="jam-digital">--:--:-- WIB</span>
-      <span> [BENDAHARA 1] KHUSUS KEUANGAN DARI WARGA RW 015,[P3TM TERPISAH KARENA HANYA MILIK ANGGOTA SAJA] </span>
-      <img id="badge-hits" class="badge-hits" alt="Jumlah Pengunjung">
+      <span class="info-tengah-jam">[BENDAHARA 1] KHUSUS KEUANGAN WARGA RW 015 [P3TM TERPISAH]</span>
+      <div class="area-kanan-bar">
+        <span id="nama-warga-aktif" class="label-warga-aktif"></span>
+        <button type="button" class="tombol-keluar-atas" onclick="keluarAkun()">Keluar</button>
+        <img id="badge-hits" class="badge-hits" alt="Jumlah Pengunjung">
+      </div>
     </div>
 
     <div class="wadah-utama">
@@ -531,7 +556,7 @@
 
   <script>
     const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
-    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwbVZ-HYgUBBwLm6zlaptLaLSWmlrXf6aNCJHvJ6uD1LXRdxDHKqNu3SnIL8mC5Cdlr/exec";
+    const URL_APPS_SCRIPT = "https://google.com";
 
     let badgeSudahDimuat = false;
 
@@ -556,6 +581,17 @@
       if (elJam) {
         elJam.textContent = tanggal + " | " + waktu + " WIB";
       }
+    }
+
+    function perbaruiLabelWarga() {
+      const elNama = document.getElementById("nama-warga-aktif");
+      if (!elNama) return;
+      const nama = sessionStorage.getItem("namaWargaRW015") || "";
+      const label = sessionStorage.getItem("labelAksesRW015") || "";
+      const teks = label ? nama + " (" + label + ")" : nama;
+      elNama.textContent = teks ? "👤 " + teks : "";
+      elNama.title = teks;
+      elNama.style.display = teks ? "inline-flex" : "none";
     }
 
     function pasangBadgePengunjung() {
@@ -675,8 +711,10 @@
           return;
         }
 
+        const labelAkses = hasil.label || hasil.rt || hasil.peran || "";
         sessionStorage.setItem("statusLoginRW015", "masuk");
         sessionStorage.setItem("namaWargaRW015", nama);
+        sessionStorage.setItem("labelAksesRW015", labelAkses);
         tampilkanDashboard();
       } catch (err) {
         pesan.textContent = "Tidak bisa terhubung ke server pencatat. Coba lagi.";
@@ -695,6 +733,7 @@
     function tampilkanDashboard() {
       document.getElementById("layar-login").style.display = "none";
       document.getElementById("konten-utama").style.display = "block";
+      perbaruiLabelWarga();
       pasangBadgePengunjung();
       const iframe = document.getElementById("layar-pdf");
       if (!iframe.getAttribute("src")) {
@@ -706,6 +745,7 @@
     function keluarAkun() {
       sessionStorage.removeItem("statusLoginRW015");
       sessionStorage.removeItem("namaWargaRW015");
+      sessionStorage.removeItem("labelAksesRW015");
       document.getElementById("input-nama").value = "";
       document.getElementById("input-kode").value = "";
       document.getElementById("pesan-login").textContent = "";
