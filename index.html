@@ -28,8 +28,8 @@
       text-align: center;
       box-shadow: 0 10px 25px rgba(0,0,0,0.3);
     }
-    .kotak-login h2 { margin: 0 0 8px 0; color: #1e3a8a; font-size: 20px; }
-    .kotak-login p { margin: 0 0 20px 0; color: #64748b; font-size: 13px; line-height: 1.4; }
+    .kotak-login h3 { margin: 0 0 8px 0; color: #1e3a8a; font-size: 20px; }
+    .kotak-login p.subjudul-login { margin: 0 0 18px 0; color: #64748b; font-size: 13px; line-height: 1.4; }
     .input-sandi {
       width: 100%; padding: 12px; border: 1px solid #cbd5e1;
       border-radius: 8px; box-sizing: border-box; font-size: 15px;
@@ -41,7 +41,14 @@
       cursor: pointer; transition: background 0.2s;
     }
     .tombol-masuk:hover { background: #1e3a8a; }
-    .pesan-error { color: #dc2626; font-size: 13px; margin-top: 10px; display: none; font-weight: bold; }
+    .tombol-masuk:disabled { background: #94a3b8; cursor: not-allowed; }
+    #pesan-login {
+      color: #c62828;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 10px 0 0 0;
+      min-height: 18px;
+    }
 
     /* Sembunyikan dashboard utama sebelum login berhasil */
     #konten-utama { display: none; }
@@ -380,11 +387,12 @@
   <!-- LAYAR LOGIN (MUNCUL SAAT AWAL BUKA) -->
   <div id="layar-login">
     <div class="kotak-login">
-      <h2>🔒 Akses Warga RW 015</h2>
-      <p>Griya Setu Permai 2 • Desa Ciledug<br>Masukan kata sandi,Bukan untuk Public di Luar Warga GSP 2</p>
-      <input type="password" id="input-password" class="input-sandi" placeholder="Masukkan Kata Sandi..." onkeypress="cekEnter(event)">
-      <button class="tombol-masuk" onclick="prosesLogin()">Masuk ke Laporan</button>
-      <div id="pesan-salah" class="pesan-error">❌ Kata sandi salah! Silakan coba lagi.</div>
+      <h3>🔒 Masuk Laporan RW 015</h3>
+      <p class="subjudul-login">Griya Setu Permai 2 • Desa Ciledug<br>Bukan untuk publik di luar warga GSP 2</p>
+      <input type="text" id="input-nama" class="input-sandi" placeholder="Nama lengkap warga" autocomplete="name" onkeydown="cekEnter(event)" />
+      <input type="password" id="input-kode" class="input-sandi" placeholder="Kode RT atau pengurus" onkeydown="cekEnter(event)" />
+      <button type="button" id="btn-masuk" class="tombol-masuk" onclick="prosesLogin()">Masuk</button>
+      <p id="pesan-login"></p>
     </div>
   </div>
 
@@ -523,11 +531,7 @@
 
   <script>
     const PDF_PARAMS = "#toolbar=0&navpanes=0&view=Fit";
-
-    // ==========================================
-    // UBAH KATA SANDI DI BARIS BAWAH INI:
-    const SANDI_BENAR = "gsp2rw15";
-    // ==========================================
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwbVZ-HYgUBBwLm6zlaptLaLSWmlrXf6aNCJHvJ6uD1LXRdxDHKqNu3SnIL8mC5Cdlr/exec";
 
     let badgeSudahDimuat = false;
 
@@ -553,9 +557,12 @@
         elJam.textContent = tanggal + " | " + waktu + " WIB";
       }
     }
-  (function pasangBadgePengunjung() {
+
+    function pasangBadgePengunjung() {
+      if (badgeSudahDimuat) return;
       const img = document.getElementById("badge-hits");
       if (!img) return;
+      badgeSudahDimuat = true;
 
       const sekarang = new Date();
       const alamatDasar = (
@@ -625,7 +632,7 @@
         "&message=" +
         "&style=flat" +
         "&tz=" + encodeURIComponent("Asia/Jakarta");
-    })();
+    }
 
     perbaruiJam();
     setInterval(perbaruiJam, 1000);
@@ -636,15 +643,46 @@
       }
     };
 
-    function prosesLogin() {
-      const input = document.getElementById("input-password").value.trim();
-      const pesanError = document.getElementById("pesan-salah");
-      if (input === SANDI_BENAR) {
+    async function prosesLogin() {
+      const nama = document.getElementById("input-nama").value.trim();
+      const kode = document.getElementById("input-kode").value.trim();
+      const pesan = document.getElementById("pesan-login");
+      const tombol = document.getElementById("btn-masuk");
+
+      pesan.textContent = "";
+
+      if (!nama || !kode) {
+        pesan.textContent = "Isi nama warga dan kode akses terlebih dahulu.";
+        return;
+      }
+
+      tombol.disabled = true;
+      tombol.textContent = "Memeriksa...";
+
+      try {
+        const dataForm = new URLSearchParams();
+        dataForm.append("nama", nama);
+        dataForm.append("kode", kode);
+
+        const respon = await fetch(URL_APPS_SCRIPT, {
+          method: "POST",
+          body: dataForm
+        });
+        const hasil = await respon.json();
+
+        if (!hasil.ok) {
+          pesan.textContent = hasil.pesan || "Kode tidak valid.";
+          return;
+        }
+
         sessionStorage.setItem("statusLoginRW015", "masuk");
-        pesanError.style.display = "none";
+        sessionStorage.setItem("namaWargaRW015", nama);
         tampilkanDashboard();
-      } else {
-        pesanError.style.display = "block";
+      } catch (err) {
+        pesan.textContent = "Tidak bisa terhubung ke server pencatat. Coba lagi.";
+      } finally {
+        tombol.disabled = false;
+        tombol.textContent = "Masuk";
       }
     }
 
@@ -667,7 +705,10 @@
 
     function keluarAkun() {
       sessionStorage.removeItem("statusLoginRW015");
-      document.getElementById("input-password").value = "";
+      sessionStorage.removeItem("namaWargaRW015");
+      document.getElementById("input-nama").value = "";
+      document.getElementById("input-kode").value = "";
+      document.getElementById("pesan-login").textContent = "";
       document.getElementById("layar-pdf").removeAttribute("src");
       document.getElementById("konten-utama").style.display = "none";
       document.getElementById("layar-login").style.display = "flex";
