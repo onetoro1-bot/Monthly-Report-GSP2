@@ -225,7 +225,7 @@
     .submenu-bulan.buka { display: flex; }
     .tombol-sub {
       text-align: left;
-      padding: 8px 12px;
+      padding: 4px 8px;
       border: none;
       background: transparent;
       color: #cbd5e1;
@@ -491,12 +491,12 @@
     = MENU LAPORAN KEUANGAN =
   </div>
 	    <button class="tombol-menu" onclick="bukaFile('qr-code-transparansi-rw015-gsp2.pdf', this)">QR link</button>
-        <button id="btn-trend-global" class="tombol-menu aktif" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global</button>
-        <button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">Total KK yang disetorkan [IPL]</button>
-
+		<button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">Total KK yang disetorkan [IPL]</button>
+        <button id="btn-trend-global" class="tombol-menu aktif" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global [ Rincian Global ]</button>
+        
         <div>
           <button class="tombol-menu" onclick="toggleMenu('sub-rw', 'RW_Tri Wulan 1.pdf', this)">
-            <span>Laporan Uang RW</span><span class="panah putar">▼</span>
+            <span>Keuangan RW</span><span class="panah putar">▼</span>
           </button>
           <div id="sub-rw" class="submenu-bulan buka">
             <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
@@ -508,7 +508,7 @@
 
         <div>
           <button class="tombol-menu" onclick="toggleMenu('sub-k3', 'K3_Tri Wulan 1.pdf', this)">
-            <span>Laporan Uang K3</span><span class="panah">▼</span>
+            <span>Keuangan K3</span><span class="panah">▼</span>
           </button>
           <div id="sub-k3" class="submenu-bulan">
             <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
@@ -517,13 +517,11 @@
             <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 4.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
           </div>
         </div>
-
-        <button class="tombol-menu" onclick="bukaFile('Rencana_Lebaran_2027.pdf', this)">Rencana Lebaran 2027</button>
-        <button class="tombol-menu" onclick="bukaFile('Report_Notulen.pdf', this)">Report Notulen</button>
-        <button class="tombol-menu" onclick="bukaFile('Data_Nitip P3TM.pdf', this)">P3TM [Khusus Anggota]</button>
+		<button class="tombol-menu" onclick="bukaFile('Report_Notulen.pdf', this)">Report Notulen</button>
+		<button class="tombol-menu" onclick="bukaFile('Rencana_Lebaran_2027.pdf', this)">Rencana Lebaran 2027</button>
         <button class="tombol-menu" onclick="bukaFile('Acuan Dasar Lebaran.pdf', this)">Acuan RAB Lebaran</button>
-
-        <div>
+		<button class="tombol-menu" onclick="bukaFile('Data_Nitip P3TM.pdf', this)">P3TM [Khusus Anggota]</button>
+       <div>
           <button class="tombol-menu" onclick="toggleMenu('sub-lampiran', 'Lampiran Kas RW.pdf', this)">
             <span>Buku Besar [Catatan Bulanan]</span><span class="panah">▼</span>
           </button>
