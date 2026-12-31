@@ -175,21 +175,21 @@
 
     .wadah-utama {
       display: flex;
-      gap: 20px;
+      gap: 10px;
       align-items: stretch;
       margin-bottom: 25px;
     }
     .kotak-menu {
-      width: 260px;
+      width: 250px;
       flex-shrink: 0;
       background: #000000;
-      padding: 15px;
-      border-radius: 12px;
+      padding: 8px;
+      border-radius: 5px;
       border: 1px solid #e2e8f0;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 5px;
     }
     .kotak-menu > div { width: 100%; box-sizing: border-box; }
     .tombol-menu {
@@ -485,7 +485,7 @@
     <div class="wadah-utama">
       <!-- KOLOM KIRI (MENU + INFORMASI) -->
       <div class="kotak-menu">
-        <button class="tombol-menu" onclick="bukaFile('qr-code-transparansi-rw015-gsp2.pdf', this)">QR link</button>
+	    <button class="tombol-menu" onclick="bukaFile('qr-code-transparansi-rw015-gsp2.pdf', this)">QR link</button>
         <button id="btn-trend-global" class="tombol-menu aktif" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global</button>
         <button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">DATA KK</button>
 
@@ -496,7 +496,7 @@
           <div id="sub-rw" class="submenu-bulan buka">
             <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
             <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 2.pdf', this)">• Feb~Apr (Tri Wulan 2)</button>
-            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>
+            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>	q
             <button class="tombol-sub" onclick="bukaFile('RW_Tri wulan 4.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
           </div>
         </div>
