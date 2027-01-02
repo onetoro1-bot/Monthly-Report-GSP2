@@ -54,18 +54,19 @@
     #konten-utama { display: none; }
 
     /* --- STYLING DASHBOARD UTAMA --- */
-    .header-judul {
+   .header-judul {
       background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 50%, #06b6d4 100%);
       color: #ffffff;
-      padding: 8px 16px;
+      padding: 20px 20px;
       border-radius: 12px;
       border: 2px solid #93c5fd;
       box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      margin-top: 6px;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 14px;
-      overflow: hidden;
+      overflow: visible;
     }
     .foto-header-bendahara {
       width: 56px;
@@ -113,9 +114,9 @@
 
     .kotak-jam {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
-      gap: 14px;
+      gap: 120px;
       flex-wrap: nowrap;
       margin-bottom: 10px;
       font-size: 12px;
@@ -175,7 +176,7 @@
 
     .wadah-utama {
       display: flex;
-      gap: 10px;
+      gap: 5px;
       align-items: stretch;
       margin-bottom: 25px;
     }
@@ -476,7 +477,7 @@
     <!-- Bar atas: jam, keterangan, nama warga aktif, dan badge jumlah pengunjung -->
     <div class="kotak-jam">
       <span id="jam-digital">--:--:-- WIB</span>
-      <span class="info-tengah-jam">[BENDAHARA 1] KHUSUS KEUANGAN DARI WARGA RW 015 [P3TM TERPISAH/KHUSUS ANGGOTA P3TM]</span>
+      <span class="info-tengah-jam">  ( EDISI LAPORAN TRIWULAN Ke-1 ) >>>>>>>>>>>> [BENDAHARA 1] KHUSUS KEUANGAN DARI WARGA RW 015 [P3TM TERPISAH/KHUSUS ANGGOTA P3TM]</span>
       <div class="area-kanan-bar">
         <span id="nama-warga-aktif" class="label-warga-aktif"></span>
         <button type="button" class="tombol-keluar-atas" onclick="keluarAkun()">Keluar</button>
@@ -493,16 +494,19 @@
 	    <button class="tombol-menu" onclick="bukaFile('qr-code-transparansi-rw015-gsp2.pdf', this)">QR link</button>
 		<button class="tombol-menu" onclick="bukaFile('Data_KK.pdf', this)">Total KK yang disetorkan [IPL]</button>
         <button id="btn-trend-global" class="tombol-menu aktif" onclick="bukaFile('TrendGlobal.pdf', this)">Trend Global [ Rincian Global ]</button>
-        <button id="btn-trend-global" class="tombol-menu aktif" onclick="bukaFile('ViewCounter Report.pdf', this)">Viewer Report</button>
+        <button id="btn-trend-global" class="tombol-menu " onclick="bukaFile('ViewCounter Report.pdf', this)">Viewer Report</button>
         <div>
+		
+		  
+          </button>
           <button class="tombol-menu" onclick="toggleMenu('sub-rw', 'RW_Tri Wulan 1.pdf', this)">
             <span>Keuangan RW</span><span class="panah putar">▼</span>
           </button>
           <div id="sub-rw" class="submenu-bulan buka">
-            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
-            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 2.pdf', this)">• Feb~Apr (Tri Wulan 2)</button>
-            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>
-            <Button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
+            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 1.pdf', this)">• Nov'26~Jan'27 (Tri Wulan 1)</button>
+            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 2.pdf', this)">• Feb'27~Apr'27 (Tri Wulan 2)</button>
+            <button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Mei'27~Jul'27 (Tri Wulan 3)</button>
+            <Button class="tombol-sub" onclick="bukaFile('RW_Tri Wulan 3.pdf', this)">• Agus'27~Okt'27 (Tri Wulan 4)</button>
           </div>
         </div>
 
@@ -511,16 +515,17 @@
             <span>Keuangan K3</span><span class="panah">▼</span>
           </button>
           <div id="sub-k3" class="submenu-bulan">
-            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 1.pdf', this)">• Nov~Jan (Tri Wulan 1)</button>
-            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 2.pdf', this)">• Feb~Apr (Tri Wulan 2)</button>
-            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 3.pdf', this)">• Mei~Jul (Tri Wulan 3)</button>
-            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 4.pdf', this)">• Agus~Okt (Tri Wulan 4)</button>
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 1.pdf', this)">• Nov'26~Jan'27 (Tri Wulan 1)</button>
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 2.pdf', this)">• Feb'27~Apr;27 (Tri Wulan 2)</button>
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 3.pdf', this)">• Mei'27~Jul'27 (Tri Wulan 3)</button>
+            <button class="tombol-sub" onclick="bukaFile('K3_Tri Wulan 4.pdf', this)">• Agus'27~Okt'27 (Tri Wulan 4)</button>
           </div>
         </div>
 		<button class="tombol-menu" onclick="bukaFile('Report_Notulen.pdf', this)">Report Notulen</button>
 		<button class="tombol-menu" onclick="bukaFile('Rencana_Lebaran_2027.pdf', this)">Rencana Lebaran 2027</button>
         <button class="tombol-menu" onclick="bukaFile('Acuan Dasar Lebaran.pdf', this)">Acuan RAB Lebaran</button>
 		<button class="tombol-menu" onclick="bukaFile('Data_Nitip P3TM.pdf', this)">P3TM [Khusus Anggota]</button>
+		<button class="tombol-menu" onclick="bukaFile('17-an 2026.pdf', this)">• 17-an 2026 [Buat Review next]</button>
        <div>
           <button class="tombol-menu" onclick="toggleMenu('sub-lampiran', 'Lampiran Kas RW.pdf', this)">
             <span>Buku Besar [Catatan Bulanan]</span><span class="panah">▼</span>
@@ -531,6 +536,7 @@
             <button class="tombol-sub" onclick="bukaFile('Lampiran Kas K3.pdf', this)">• Uang Kas K3 [2.000/KK]</button>
             <button class="tombol-sub" onclick="bukaFile('Lampiran Keamanan.pdf', this)">• Uang Keamanan [15.000/KK]</button>
             <button class="tombol-sub" onclick="bukaFile('Lampiran Kebersihan.pdf', this)">• Uang Kebersihan [15.000/KK]</button>
+			
           </div>
         </div>
 
