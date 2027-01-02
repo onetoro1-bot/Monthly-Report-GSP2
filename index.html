@@ -619,7 +619,11 @@
               class="input-cari-menu"
               placeholder="Cari laporan..."
               oninput="cariMenuLaporan(this.value)"
+              onsearch="cariMenuLaporan(this.value)"
+              onkeydown="cekEnterCari(event)"
             />
+            <a id="tombol-download-pdf" class="tombol-download" href="TrendGlobal.pdf" target="_blank" rel="noopener noreferrer">⬇ Download PDF</a>
+          </div>
             <a id="tombol-download-pdf" class="tombol-download" href="TrendGlobal.pdf" target="_blank" rel="noopener noreferrer">⬇ Download PDF</a>
           </div>
         </div>
@@ -965,7 +969,7 @@
       });
       if (hasilPertama) {
         hasilPertama.click();
-      }
+      
     }
     }
   </script>
