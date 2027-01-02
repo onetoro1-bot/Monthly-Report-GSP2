@@ -439,7 +439,7 @@
     min-height: 0;
     overscroll-behavior: contain;
   }
-  kotak-teks-info {
+     .kotak-teks-info {
       display: inline-block;
       margin-left: 10px;
       padding: 2px 8px;
@@ -451,6 +451,25 @@
       border: 1.5px solid #3b82f6;
       border-radius: 6px;
       white-space: nowrap;
+    }
+	.input-cari-menu {
+      width: 155px;
+      padding: 2px 8px;
+      font-size: 11px;
+      line-height: 1.2;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .input-cari-menu:focus {
+      border-color: #1d4ed8;
+    }
+
+    .tersembunyi-cari {
+      display: none !important;
     }
 }
   </style>
@@ -593,8 +612,14 @@
             <span id="judul-pdf">Laporan Aktif: Trend Global</span>
            <span id="kotak-teks-info" class="kotak-teks-info"> >> Edisi TRI WULAN Ke-1</span>
           </div>
-          <div class="kanan-info-pdf">
-            <span class="catatan-pdf">Untuk melihat Rincian Detail ada di sub Catatan IN/OUT Bulanan</span>
+           <div class="kanan-info-pdf">
+            <input
+              type="search"
+              id="input-cari-menu"
+              class="input-cari-menu"
+              placeholder="Cari laporan..."
+              oninput="cariMenuLaporan(this.value)"
+            />
             <a id="tombol-download-pdf" class="tombol-download" href="TrendGlobal.pdf" target="_blank" rel="noopener noreferrer">⬇ Download PDF</a>
           </div>
         </div>
@@ -878,6 +903,34 @@
         tutupFoto();
       }
     });
+	function cariMenuLaporan(kataKunci) {
+      const kata = kataKunci.trim().toLowerCase();
+      const semuaTombol = document.querySelectorAll('.tombol-menu, .tombol-sub');
+      const semuaSubmenu = document.querySelectorAll('.submenu-bulan');
+
+      if (!kata) {
+        semuaTombol.forEach(function (btn) {
+          btn.classList.remove('tersembunyi-cari');
+        });
+        return;
+      }
+
+      semuaTombol.forEach(function (btn) {
+        const cocok = btn.textContent.toLowerCase().includes(kata);
+        btn.classList.toggle('tersembunyi-cari', !cocok);
+      });
+
+      semuaSubmenu.forEach(function (sub) {
+        const adaCocok = sub.querySelector('.tombol-sub:not(.tersembunyi-cari), .tombol-menu:not(.tersembunyi-cari)');
+        if (adaCocok) {
+          sub.classList.add('buka');
+          const tombolInduk = sub.previousElementSibling;
+          if (tombolInduk) {
+            tombolInduk.classList.remove('tersembunyi-cari');
+          }
+        }
+      });
+    }
   </script>
 </body>
 </html>
