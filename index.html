@@ -477,7 +477,7 @@
     <!-- Bar atas: jam, keterangan, nama warga aktif, dan badge jumlah pengunjung -->
     <div class="kotak-jam">
       <span id="jam-digital">--:--:-- WIB</span>
-      <span class="info-tengah-jam"> [BENDAHARA 1] KHUSUS KEUANGAN DARI WARGA RW 015 [P3TM TERPISAH/KHUSUS ANGGOTA P3TM]</span>
+      <span class="info-tengah-jam"> [BENDAHARA 1] KHUSUS KEUANGAN DARI WARGA RW 015 [P3TM TERPISAH/KHUSUS ANGGOTA P3TM SAJA]</span>
       <div class="area-kanan-bar">
         <span id="nama-warga-aktif" class="label-warga-aktif"></span>
         <button type="button" class="tombol-keluar-atas" onclick="keluarAkun()">Keluar</button>
@@ -576,7 +576,10 @@
       <!-- KOLOM KANAN (INFO ATAS + TAMPILAN PDF) -->
       <div class="kotak-tampilan">
         <div class="info-atas-pdf">
-          <span id="judul-pdf">Laporan Aktif: Trend Global</span>
+          <div class="kiri-info-pdf">
+            <span id="judul-pdf">Laporan Aktif: Trend Global</span>
+            <span type="text" id="kotak-teks-info" class="kotak-teks-info" placeholder="EDISI TRI WULAN 1" />
+          </div>
           <div class="kanan-info-pdf">
             <span class="catatan-pdf">Untuk melihat Rincian Detail ada di sub Catatan IN/OUT Bulanan</span>
             <a id="tombol-download-pdf" class="tombol-download" href="TrendGlobal.pdf" target="_blank" rel="noopener noreferrer">⬇ Download PDF</a>
