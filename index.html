@@ -903,7 +903,7 @@
         tutupFoto();
       }
     });
-	function cariMenuLaporan(kataKunci) {
+	 function cariMenuLaporan(kataKunci) {
       const kata = kataKunci.trim().toLowerCase();
       const semuaTombol = document.querySelectorAll('.tombol-menu, .tombol-sub');
       const semuaSubmenu = document.querySelectorAll('.submenu-bulan');
@@ -924,12 +924,49 @@
         const adaCocok = sub.querySelector('.tombol-sub:not(.tersembunyi-cari), .tombol-menu:not(.tersembunyi-cari)');
         if (adaCocok) {
           sub.classList.add('buka');
-          const tombolInduk = sub.previousElementSibling;
-          if (tombolInduk) {
-            tombolInduk.classList.remove('tersembunyi-cari');
+          let induk = sub.previousElementSibling;
+          if (induk) {
+            induk.classList.remove('tersembunyi-cari');
+          }
+          // Pastikan folder induk paling luar (mis. Keuangan RW / K3) juga ikut terbuka
+          let pembungkus = sub.parentElement;
+          while (pembungkus) {
+            if (pembungkus.classList && pembungkus.classList.contains('submenu-bulan')) {
+              pembungkus.classList.add('buka');
+              if (pembungkus.previousElementSibling) {
+                pembungkus.previousElementSibling.classList.remove('tersembunyi-cari');
+              }
+            }
+            pembungkus = pembungkus.parentElement;
           }
         }
       });
+
+      // Jika hasil yang cocok tinggal 1 tombol file PDF, langsung buka otomatis
+      const hasilPdf = Array.from(
+        document.querySelectorAll('.tombol-menu:not(.tersembunyi-cari), .tombol-sub:not(.tersembunyi-cari)')
+      ).filter(function (btn) {
+        const aksi = btn.getAttribute('onclick') || '';
+        return aksi.includes('bukaFile(');
+      });
+
+      if (hasilPdf.length === 1) {
+        hasilPdf[0].click();
+      }
+    }
+
+    function cekEnterCari(event) {
+      if (event.key !== 'Enter') return;
+      const hasilPertama = Array.from(
+        document.querySelectorAll('.tombol-menu:not(.tersembunyi-cari), .tombol-sub:not(.tersembunyi-cari)')
+      ).find(function (btn) {
+        const aksi = btn.getAttribute('onclick') || '';
+        return aksi.includes('bukaFile(');
+      });
+      if (hasilPertama) {
+        hasilPertama.click();
+      }
+    }
     }
   </script>
 </body>
