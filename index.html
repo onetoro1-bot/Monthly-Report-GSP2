@@ -958,7 +958,34 @@
       if (!kata) {
         semuaTombol.forEach(function (btn) {
           btn.classList.remove('tersembunyi-cari');
+          btn.classList.remove('aktif');
         });
+        semuaSubmenu.forEach(function (sub) {
+          sub.classList.remove('buka');
+        });
+        document.querySelectorAll('.panah').forEach(function (p) {
+          p.classList.remove('putar');
+        });
+
+        const btnTrend =
+          document.getElementById('btn-trend-global') ||
+          document.querySelector('[onclick*="TrendGlobal.pdf"]');
+        if (btnTrend) {
+          btnTrend.classList.add('aktif');
+        }
+
+        const frame = document.getElementById('layar-pdf');
+        if (frame) {
+          frame.src = 'TrendGlobal.pdf#toolbar=0&navpanes=0&view=FitH';
+        }
+        const judul = document.getElementById('judul-pdf');
+        if (judul) {
+          judul.textContent = 'Laporan Aktif: Trend Global';
+        }
+        const tombolDownload = document.getElementById('tombol-download-pdf');
+        if (tombolDownload) {
+          tombolDownload.href = 'TrendGlobal.pdf';
+        }
         return;
       }
 
